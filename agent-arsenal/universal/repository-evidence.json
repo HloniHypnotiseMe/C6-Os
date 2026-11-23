@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-11-16T09:54:28.473Z",
+  "generated_at": "2026-11-23T10:54:52.471Z",
   "owner": "HloniHypnotiseMe",
-  "inventory_generated_at": "2026-11-16T09:53:41.692Z",
+  "inventory_generated_at": "2026-11-23T10:54:10.122Z",
   "purpose": "Evidence-backed repository capability hints. Hints are discovery inputs, not authorization or production-readiness claims.",
   "repositories": [
     {
@@ -8083,7 +8083,7 @@
       "category": "voice_audio",
       "source_type": "FORK",
       "license": "MIT",
-      "updated_at": "2026-09-15T12:01:55Z",
+      "updated_at": "2026-11-23T09:41:52Z",
       "archived": false,
       "evidence_source": [
         "github_repository_metadata",
