@@ -125,3 +125,14 @@ The Whatomate adapter was correctly merged, but the real production capability a
 The C6 content pipeline now has green CI coverage for exported-workflow contracts and the frontend/backend builds. That proves the tested repository contracts only. It does not prove the private n8n workflow is imported, credentials are valid, the orchestrator is reachable, the named agents are registered, or an end-to-end draft was generated. Keep the workflow inactive until those checks are evidenced.
 
 Do not add automated GitHub writes to a draft-generation workflow without a separate approval boundary, deterministic duplicate protection, strict repository/path allowlists, least-privilege credentials, schema validation and human merge review. Newsletter delivery is a separate capability with consent, unsubscribe, suppression, delivery and audit requirements.
+
+
+## 2026-11-30 — Ubernie Audit: UI ok:true is not DB proof
+1. **Zombie process EADDRINUSE:** Kill orphan Node before `systemctl restart`, or systemd fails to bind :3000.
+2. **sqlite3 path:** Node resolves sqlite3 from script location, not cwd. `cd backend` before `node server.js`.
+3. **Cloudflare MX/TXT DNS-only:** Mail records must stay DNS-only (grey cloud), never proxied, or email breaks.
+4. **claim.html never hit backend:** Form posted only to FormSubmit + localStorage. Admin API was dead code. Always verify form -> API -> DB end-to-end.
+5. **JSON vs multipart field mismatch = NULL:** Server expected `b.biz`, client sent `business_name` -> DB saved `NULL`. Accept both: `b.biz || b.business_name || null`. Never trust `ok:true` without checking DB row.
+6. **Backup without restore test = UNKNOWN:** `cp db + SELECT COUNT(*)` is minimum restore proof.
+7. **.gitignore must match stack:** Laravel template in Node repo hid mismatch. `.env`, `*.db`, `node_modules` must be explicit.
+8. **README external link 404:** Agent-OS external START-HERE 404'd. Local `./START-HERE.md` is authoritative. Never link protocol to external repo you don't control.

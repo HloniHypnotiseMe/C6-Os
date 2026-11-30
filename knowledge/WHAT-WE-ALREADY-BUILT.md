@@ -29,7 +29,7 @@ Mandatory pre-build reference. Determine whether C6 already has the capability, 
 
 ## Products
 - C6 Group website — public website, lead capture, audits/reports and package marketplace.
-- Ubernie — business directory and Business-in-a-Box.
+- Ubernie.co.za — LIVE 2026-11-30. South Africa marketplace, 2694 businesses. Claims -> backend API (/api/claims), 30 categories, live API first. Rate-limit 5/10min/IP. Do NOT rebuild lead-gen/claims - reuse. Git: d3a352c
 - Revenue Hunter — acquisition/audit engine.
 - Commodity Connect — commodity transaction workflow and evidence chain.
 - DieselConnect — RFQ through supplier quotes, payment verification, dispatch, POD and release lifecycle.

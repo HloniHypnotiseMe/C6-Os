@@ -39,9 +39,13 @@ entries:
     system: "C6-Group-Final-Website"
     status: VERIFIED
   - id: ubernie
-    outcome: "Business directory and Business-in-a-Box"
-    system: "ubermie"
-    status: EXISTS
+    outcome: "South Africa marketplace - 2694 businesses, claims, fishing loss API - LIVE verified 2026-11-30"
+    system: "Ubernie.co.za"
+    status: LIVE
+    url: "https://ubernie.co.za"
+    stack: "Node.js / Express / SQLite / Cloudflare / systemd / Ubuntu VPS"
+    evidence: "git d3a352c, 24f1442, 532cb93; claim_id 3 saved as AUDIT TEST 2; restore test 2694 OK; pages 200; claims rate-limit 5/10min/IP"
+    do_not_rebuild: "lead-gen / claims / admin-approve - reuse Ubernie"
   - id: commodity_connect
     outcome: "Commodity transaction/evidence workflow"
     system: "COMMODITY-CONNECT"

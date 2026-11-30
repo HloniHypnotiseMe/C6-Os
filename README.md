@@ -2,7 +2,9 @@
 
 ## C6 Agent Operating System
 
-> **START HERE for every C6 build:** [`Agent-OS/START-HERE.md`](https://github.com/HloniHypnotiseMe/Agent-OS/blob/main/START-HERE.md). No implementation should begin before this protocol and the Agent Arsenal are consulted.
+> **START HERE for every C6 build:** [`START-HERE.md`](./START-HERE.md). No implementation should begin before this protocol and the Agent Arsenal are consulted.
+
+> NOTE 2026-11-30: Old external Agent-OS repo link 404'd. Use local `./START-HERE.md` - it is authoritative.
 
 C6-Os is the control plane for the C6 agent ecosystem. It does **not** vendor or fork the upstream projects that power the ecosystem. Instead, it provides a governed discovery layer, adapters, policies, workflows, and machine-readable manifests.
 
