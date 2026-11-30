@@ -63,14 +63,6 @@ entries:
     system: "C6-Os"
     status: WORKS
 
-reverse_engineering_department:
-  status: VERIFIED
-  source: agent-arsenal/registry/departments.yaml
-  machine_taxonomy_categories: 37
-  human_department: "Developers"
-  capability_category: reverse_engineering
-  registered_providers: [ghidra, reverse_skill, idassist]
-  verification: "Registry, provider, routing, provenance, department mapping, capability-router CI, and authenticated cross-repository reconciliation are green. Repository evidence enrichment completed for the authenticated estate."
 
   - id: c6_smart_solutions_execution
     outcome: "Entitlement-aware standalone Smart Solutions execution and capacity accounting"
@@ -295,3 +287,13 @@ reverse_engineering_department:
       - "separately gated duplicate-safe PR creation before any automated repository write"
       - "human review/merge; separate newsletter consent and delivery controls"
     notes: "CI verifies repository contracts, not live n8n/orchestrator execution. Do not mark LIVE or activate until runtime evidence exists."
+
+# Moved to end 2026-11-30: was interrupting entries: list, broke YAML parsing
+reverse_engineering_department:
+  status: VERIFIED
+  source: agent-arsenal/registry/departments.yaml
+  machine_taxonomy_categories: 37
+  human_department: "Developers"
+  capability_category: reverse_engineering
+  registered_providers: [ghidra, reverse_skill, idassist]
+  verification: "Registry, provider, routing, provenance, department mapping, capability-router CI, and authenticated cross-repository reconciliation are green. Repository evidence enrichment completed for the authenticated estate."
