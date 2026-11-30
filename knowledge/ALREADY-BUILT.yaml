@@ -288,9 +288,6 @@ entries:
       - "human review/merge; separate newsletter consent and delivery controls"
     notes: "CI verifies repository contracts, not live n8n/orchestrator execution. Do not mark LIVE or activate until runtime evidence exists."
 
-<<<<<<< HEAD
-# Moved to end 2026-11-30: was interrupting entries: list, broke YAML parsing
-=======
 
   - id: c6_education_os_grade_8_12_foundation
     outcome: "South African homeschooling product foundation for Grades 8–12"
@@ -454,7 +451,6 @@ entries:
       - "wrangler.toml"
     notes: "Domain hosted on Cloudflare. Deploy via Pages Upload or wrangler pages deploy. Custom domain ubernie.co.za. Do NOT rebuild."
 
->>>>>>> e8d2d44a3bbf0694f6c500367798d7bdcc8df760
 reverse_engineering_department:
   status: VERIFIED
   source: agent-arsenal/registry/departments.yaml
