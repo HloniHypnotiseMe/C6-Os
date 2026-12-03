@@ -330,3 +330,204 @@ The final gap register distinguishes:
 - NOT_IMPLEMENTED = capability has not been built and must not be sold as executable.
 
 **Never promote a CLOSED structural control to LIVE without direct production evidence.**
+
+
+
+---
+
+## 17. C6 Agent Estate — canonical repository grouping
+
+This section is the working map for finding, reusing and connecting agent capabilities across the C6 GitHub estate. It is a routing guide, **not a claim that every listed repository or agent is running in production**.
+
+### 17.1 The architecture: one governed workforce, multiple capability sources
+
+Use this logical separation:
+
+```text
+C6 HUMAN AUTHORITY / BOARD
+          |
+          v
+C6 SaaS Core
+(identity, tenant boundary, authorization, entitlements,
+ agent register, evaluation, evidence and audit authority)
+          |
+          v
+C6-Os — CANONICAL AGENT CONTROL PLANE
+(Agent Arsenal, capability/provider registries, policies,
+ specialist contracts, workforce catalogue, extraction rules)
+          |
+          +-------------------------------+
+          |                               |
+          v                               v
+C6Group.AiOS                         PROJECT FIRE
+(Mission Control,                    (mission parsing,
+workforce adapters,                  capability search,
+Win Ledger, bounded                  lazy team assembly,
+execution/evidence)                  workflow/evaluation patterns)
+          |                               |
+          +---------------+---------------+
+                          |
+                          v
+                 APPROVED EXECUTION
+                 AND INTEGRATION LAYERS
+           +--------------+-------------------+
+           |              |                   |
+           v              v                   v
+      CRM agent       n8n / DIESEL        Approved specialist
+      runtime         workflow engines    and tool providers
+           |              |                   |
+           +--------------+-------------------+
+                          |
+                          v
+                 PRODUCT / CUSTOMER SYSTEMS
+          C6 Website, CRM, Mail, RemotePay,
+          Ubernie and other approved products
+                          |
+                          v
+              TASK EVIDENCE / PERFORMANCE /
+                  WIN LEDGER / AUDIT
+```
+
+**Authority rule:** C6-Os discovers and governs capabilities; it does not replace the SaaS Core authorization boundary. C6Group.AiOS is an existing Mission Control/runtime surface, not a second registry. PROJECT FIRE is a mission/team-assembly capability source, not a replacement authority plane. Product repositories consume approved capabilities through explicit contracts.
+
+### 17.2 Repository groups and what each is for
+
+| Group | Repository / source | Primary responsibility | Reuse decision |
+|---|---|---|---|
+| Canonical governance | [C6-Os](https://github.com/HloniHypnotiseMe/C6-Os) | Agent Arsenal, provider/capability registries, C6 workforce definitions, specialist contracts, permissions, evidence and extraction governance | **Canonical** for C6 capability discovery and reusable agent governance |
+| Mission Control / runtime | [C6Group.AiOS](https://github.com/HloniHypnotiseMe/C6Group.AiOS) | Existing Mission Control, external workforce adapter contract, Win Engine, bounded Win Executor and evidence progression | Extend the existing runtime; do not create another control room |
+| Mission and team assembly | [PROJECT_FIRE](https://github.com/HloniHypnotiseMe/PROJECT_FIRE) | Agent-library indexing, capability search, mission parsing, lazy team materialization, workflow and GO/REVISE/NO-GO evaluation | Reuse focused search, mission and evaluation patterns after tests and dependency review |
+| General-purpose AI OS | [Agent-OS](https://github.com/HloniHypnotiseMe/Agent-OS) | JARVIS interface, broad agent examples, skills, memory, tools and workflow concepts | Reference/extraction source; **not an automatic production execution authority** |
+| Specialist library | [Agency-Agents](https://github.com/msitarzewski/agency-agents) and C6's controlled copy | Role-specific specialist definitions and team patterns | Select only the required specialist; preserve source and licence provenance; adapt to C6 contracts |
+| Customer product surface | [C6-Group-Final-Website](https://github.com/HloniHypnotiseMe/C6-Group-Final-Website) | Public business experience, product catalogue, customer dashboard, website agent manifest and current lightweight orchestrator | Product integration surface; do not make its prompt YAML a second workforce registry |
+| CRM intelligence/runtime | C6-controlled `crm` repository (see repository registry) | CRM-specific agent task execution and customer/sales workflows | Use for CRM-owned intelligence; inspect current branch, task contract, bridge and deployment before connecting |
+| Workflow automation | C6-controlled `n8n`, `n8n-workflows`, and [DIESEL CONNECT](https://github.com/HloniHypnotiseMe/diesel-connect) | Event-driven workflows, integrations, schedules and repeatable automation | Workflow execution layer; not a substitute for agent identity, authorization or performance governance |
+| Memory/context providers | OpenViking, Context-Hub and approved Goose/context capabilities in the Arsenal | Retrieval, context and agent memory patterns | Provider capabilities only; check tenant scoping, retention and permissions before use |
+| Specialist execution providers | ClawTeam, MetaGPT, CrewAI examples, Goose, OpenSandbox, Page-Agent, HeadlessX and other registered providers | Multi-agent coordination, coding, browser and sandbox execution | Registered does not mean installed, pinned, secure, healthy or production-ready |
+
+### 17.3 Existing C6 workforce assets already found
+
+The canonical C6 workforce registry is `agent-arsenal/registry/c6-ai-workforce.yaml`. It defines C6 Group's company hierarchy and specialist roles across executive, strategy, operations, finance, sales, marketing, product, technology, customer success and risk/compliance.
+
+Treat those entries as **role and workforce catalogue records**, not proof of execution. A role becomes an admitted AI Staff member only after its definition, provider, routing, permissions, runtime, evaluation and evidence requirements have been verified.
+
+C6 already has five documented Agency-Agents extractions in `agent-arsenal/workforce/c6-group/AGENCY-EXTRACTION-MANIFEST.yaml`:
+
+- SEO Analyst
+- Content Manager
+- Social Manager
+- Outbound Strategist
+- Growth Experimenter
+
+The manifest explicitly records that these adapted definitions exist but their runtime execution has not yet been exercised. Do not sell them as fully operational employees until that gate is passed.
+
+C6 also has three governed internal specialist definitions in `agent-arsenal/registry/specialist-agents.yaml`:
+
+- Repository Drift Forensics
+- Workflow Architect
+- Evidence QA
+
+Their contracts define triggers, skills, deliverables, permissions, evidence and handoffs. A registry lifecycle label such as `active` must still be checked against executable routing and runtime evidence.
+
+### 17.4 Important implementation findings and boundaries
+
+**C6Group.AiOS**
+- `mission_control/workforce.py` defines explicit external worker registration and adapter execution.
+- `win_engine.py` records objectives, evidence, outcomes and next wins in a persistent Win Ledger.
+- `win_executor.py` permits only a small set of explicitly registered internal actions and requires idempotency keys.
+- These are useful existing components to extend. Inspect their tests, persistence and actual runtime wiring before claiming end-to-end workforce execution.
+
+**PROJECT FIRE**
+- `fire/registry.py` parses Markdown agent definitions into a searchable registry and supports lazy/on-demand selection.
+- Its README describes a mission-to-team-to-workflow-to-evaluation path and a test suite.
+- Reuse the search and selection pattern where it improves C6 routing. Run the actual tests and inspect the exact agent-library source before treating its agent count, coverage or runtime claims as verified.
+
+**Agent-OS**
+- The README describes JARVIS, specialist agents, memory and workflows, but its own architecture document lists important layers as next implementation priorities.
+- `tools/tool_registry.py` labels code execution as simulated, includes placeholder web-search results, and writes files directly. Its dangerous-tool flag currently prints a warning rather than enforcing a security boundary.
+- Therefore, do not connect its generic tool registry to customer data, production credentials or consequential actions without a separate security and execution review. Use its prompts and skills as source material only after capability-level inspection.
+
+**Website orchestrator**
+- `orchestrator/agents.yaml` currently defines seven simple prompt roles: business audit, content, SEO, support, sales, voice receptionist and WhatsApp receptionist.
+- `orchestrator/main.py` loads those definitions and forwards prompts to Ollama through a FastAPI `/run` endpoint.
+- The inspected bridge does not itself demonstrate tenant authorization, per-agent permissions, tool contracts, task ownership, performance records or customer-level audit. The Dockerfile binds the service to `0.0.0.0`; do not expose it as a customer-facing AI Staff runtime until authentication, tenant isolation, network controls, rate limits, audit and approval boundaries are implemented and verified.
+- The website's `app/public/agent-manifest.json` currently marks agent readiness as `EXISTS`. It allows discovery, comparison, information requests and human review as supported actions; lead creation, quote requests and checkout require runtime verification, and checkout requires scoped authorization.
+
+**CRM and automation**
+- The repository registry identifies the CRM as a controlled fork with a dedicated agent execution layer. Keep CRM intelligence in that agent layer; do not move it into the API or create a parallel C6 website agent runtime.
+- n8n and DIESEL CONNECT coordinate workflows and integrations. Their workflow credentials and action permissions must remain scoped; workflow existence is not proof that a customer journey completes.
+
+### 17.5 The AI Staff product model
+
+C6 AI Staff must be built as a governed digital workforce, not a gallery of names and avatars.
+
+Keep these concepts separate:
+
+1. **Persona** — customer-facing identity, name, voice, role and professional presentation.
+2. **Job contract** — mission, responsibilities, inputs, outputs, KPIs, targets, review period, minimum sample size, evidence source and escalation rules.
+3. **Agent definition** — executable instructions, skills, workflow, model/provider requirements and version.
+4. **Runtime assignment** — customer/tenant, permitted tools, data scope, capacity, schedule and authorization.
+5. **Performance record** — assigned tasks, outcomes, evidence, quality, latency, cost, exceptions, customer feedback and human overrides.
+6. **Employment lifecycle** — candidate, admission, probation, active, performance watch, improvement plan, restricted, suspended, retired or replaced.
+
+The target chain is:
+
+```text
+AI STAFF CATALOGUE
+  -> PERSONA + JOB CONTRACT
+  -> C6 AGENT / SKILL / WORKFLOW
+  -> APPROVED PROVIDER + RUNTIME
+  -> TENANT / ENTITLEMENT / AUTHORIZATION
+  -> TASK EXECUTION
+  -> EVIDENCE + KPI LEDGER
+  -> REVIEW / IMPROVEMENT / LIFECYCLE DECISION
+```
+
+Every KPI must define its calculation, target, measurement window, minimum sample size, source of truth and whether the agent can control the outcome. Measure controllable execution and quality separately from external outcomes such as a prospect choosing not to buy. Do not dismiss an agent solely because external revenue is low.
+
+Immediate suspension is required for hard-stop events such as unauthorized consequential actions, falsified evidence, fabricated payment status or material security-boundary violations, regardless of its aggregate score. Customer-facing financial, legal, security and other consequential actions remain subject to the human approval and C6 SaaS Core authorization rules.
+
+### 17.6 Repository selection and handoff rules
+
+For any agent-related task:
+
+1. Start here and inspect the target repository's current branch/HEAD and local instructions.
+2. Resolve the business job/capability in the C6 Arsenal; inspect providers, permissions, runtime and pin status.
+3. Search the grouped repositories above for existing implementations, skills, agent definitions, workflows and tests.
+4. Choose the smallest sufficient component. Do not merge repositories or duplicate registries.
+5. Route identity, tenant, entitlements, authorization, evaluation and audit through C6 SaaS Core contracts.
+6. Use C6Group.AiOS Mission Control/Win Ledger where its existing interfaces fit; use workflow engines for bounded automation; use specialist libraries for role definitions.
+7. Record source, version, licence, dependencies, adaptation and excluded components for every extraction.
+8. Test the real integration path, including denied permissions, duplicate tasks, retries, timeouts, provider failures and human escalation.
+9. Register reusable discoveries and evidence in C6-Os knowledge and workforce records.
+
+**Do not build a second agent marketplace, second agent registry, second Mission Control, or a new workforce runtime inside the website simply because an existing component is not yet connected.**
+
+### 17.7 Current estate status — evidence-based
+
+| Capability | Repository evidence | Status to use |
+|---|---|---|
+| C6 agent catalogue and capability/provider registries | C6-Os registry files present | EXISTS |
+| C6 Group role catalogue | `c6-ai-workforce.yaml` present | EXISTS |
+| Five Agency specialist adaptations | Extraction manifest and definitions present; runtime not exercised per manifest | EXISTS |
+| Three C6 governance specialists | Specialist contracts present; route/runtime must be checked | EXISTS / execution unproven |
+| Mission Control workforce adapter and Win Ledger | C6Group.AiOS source files present | EXISTS; verify runtime wiring |
+| PROJECT FIRE search and mission assembly | Source and README present | EXISTS; run tests before relying on it |
+| Agent-OS JARVIS and broad agent system | Source and README present; some tools explicitly simulated/placeholders | EXISTS; not production-certified |
+| Website seven prompt agents and Ollama bridge | YAML and FastAPI source present | EXISTS; not customer-ready AI Staff proof |
+| CRM agent execution | Registered controlled-fork capability | Inspect current branch and prove task dispatch before claiming |
+| Provider/runtime health and production readiness | Not established by these repository reads | UNKNOWN until directly verified |
+
+### 17.8 The next consolidation sequence
+
+Do this in order; do not begin by rewriting every agent:
+
+1. **Canonical source reconciliation:** confirm the authoritative C6-Os checkout and compare duplicate local trees before editing either.
+2. **Agent inventory:** build a source-linked inventory of each agent, skill, workflow, provider, runtime, tests, permissions and evidence.
+3. **Runtime map:** prove which definitions route into C6Group.AiOS, CRM, PROJECT FIRE, website bridge or n8n today.
+4. **Admission gate:** validate identity, tenant scope, tools, permissions, provenance, runtime and evidence before an agent is sellable.
+5. **AI Staff contracts:** add job descriptions, fair KPIs, targets, probation/review rules and suspension/retirement policy.
+6. **Product integration:** expose only admitted staff and verified actions in the C6 website and customer workspaces.
+7. **Performance loop:** capture task evidence and cost/value, review against fair benchmarks, then improve, restrict, suspend or replace.
+
+**Consolidation definition of done:** one canonical capability catalogue; one authoritative identity/authorization boundary; clearly assigned execution runtimes; no duplicate workforce registries; every sellable AI Staff member has a job contract, permission boundary, reproducible task evidence and measurable performance record.
