@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-11-30T11:50:34.843Z",
+  "generated_at": "2026-12-07T11:44:54.982Z",
   "owner": "HloniHypnotiseMe",
-  "inventory_generated_at": "2026-11-30T11:49:57.812Z",
+  "inventory_generated_at": "2026-12-07T11:44:23.433Z",
   "purpose": "Evidence-backed repository capability hints. Hints are discovery inputs, not authorization or production-readiness claims.",
   "repositories": [
     {
@@ -2425,7 +2425,7 @@
       "category": "learning_reference",
       "source_type": "FORK",
       "license": "CC0-1.0",
-      "updated_at": "2026-09-17T17:45:19Z",
+      "updated_at": "2026-12-03T18:39:04Z",
       "archived": false,
       "evidence_source": [
         "github_repository_metadata",
@@ -3116,6 +3116,31 @@
       }
     },
     {
+      "repository": "C6-App-Builder",
+      "full_name": "HloniHypnotiseMe/C6-App-Builder",
+      "category": "specialist_or_reference",
+      "source_type": "C6_NATIVE",
+      "license": null,
+      "updated_at": "2026-12-01T11:04:51Z",
+      "archived": false,
+      "evidence_source": [
+        "github_repository_metadata",
+        "github_readme"
+      ],
+      "detected_capabilities": [
+        "project_execution",
+        "spec_driven_development",
+        "verification_workflow",
+        "repository_intelligence",
+        "deployment_infrastructure",
+        "security",
+        "documents"
+      ],
+      "evidence": {
+        "readme_excerpt": "# C6 Universal App Builder\n\nStandalone C6 product for authorised website reconnaissance, public repository inspection and Android wrapper project generation.\n\n## Current status\n\n**MVP scaffold — not a production app factory yet.**\n\n- Flask web interface and JSON API.\n- Read-only metadata inspection of public websites.\n- Read-only metadata and bounded tree inspection of public GitHub repositories.\n- Capacitor Android wrapper project ZIP export with a build receipt.\n- Automated security and regression tests.\n\nNot yet implemented: AI-driven site reconstruction, authenticated crawling, private repository access, APK/AAB compilation or signing, iOS builds, store submission, automated deployment, or Mission Control approval/evidence integration.\n\n## Run locally\n\nPython 3.10+ recommended.\n\n```bash\npython -m pip install -r requirements.txt\npython -m app_builder.app\n```\n\nOpen http://127.0.0.1:5055.\n\n## API\n\n- `GET /api/health`\n- `GET /api/capabilities`\n- `POST /api/inspect` — JSON: `{\"kind\":\"website\",\"source\":\"https://example.com\"}`\n- `POST /api/inspect` — JSON: `{\"kind\":\"github_repo\",\"source\":\"owner/repository\"}`\n- `POST /api/build` — JSON: `{\"source_url\":\"https://example.com\",\"app_name\":\"Example\",\"package_id\":\"za.co.example.app\"}`; returns a ZIP scaffold.\n\n## Test\n\n```bash\npytest -q\n```\n\nSee [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/ROADMAP.md](docs/ROADMAP.md).\n\nThis repository owns the App Builder product. C6Group.AiOS/C6-Os remains the wider C6 governance and capability registry; integration must use explicit authenticated contracts, not a hidden module dependency.\n\n## Security\n\nWebsite recon accepts public HTTP(S) on standard ports only; local/private/reserved targets are rejected and redirects are not followed. GitHub recon is public-only and never executes repository source. Use only targets you own or are authorised to inspect. Never commit credentials or signing keys.\n\nGenerated ZIP status is `SCAFFOLD_ONLY_NOT_BUILT`. APK/AAB creation, device QA, signing and store release are separate gated stages.\n"
+      }
+    },
+    {
       "repository": "c6-association-os",
       "full_name": "HloniHypnotiseMe/c6-association-os",
       "category": "specialist_or_reference",
@@ -3317,6 +3342,31 @@
         "project_markers": [
           "Dockerfile"
         ]
+      }
+    },
+    {
+      "repository": "C6-Media-OS",
+      "full_name": "HloniHypnotiseMe/C6-Media-OS",
+      "category": "specialist_or_reference",
+      "source_type": "C6_NATIVE",
+      "license": null,
+      "updated_at": "2026-12-07T09:53:16Z",
+      "archived": false,
+      "evidence_source": [
+        "github_repository_metadata",
+        "github_readme"
+      ],
+      "detected_capabilities": [
+        "project_execution",
+        "verification_workflow",
+        "payments",
+        "crm",
+        "deployment_infrastructure",
+        "security",
+        "data"
+      ],
+      "evidence": {
+        "readme_excerpt": "# C6 Media OS\n\nIndependent media-production and campaign operations platform for South African businesses.\n\n## Non-negotiable isolation\n- Dedicated API and PostgreSQL service.\n- Dedicated Docker volume and private network.\n- Dedicated credentials, backups, and deployment lifecycle.\n- No shared application database, volume, schema, or credentials with Ubernie, RemotePay, C6 Group backend, Wear Your Art, CRM, or other systems.\n\n## Current status\nFoundation scaffold only. Not production-ready; authentication, tenant isolation, campaign workflows, payment handling, monitoring, and restore verification are not yet implemented.\n\n## Local development\n1. Copy `.env.example` to `.env` and set a unique strong database password.\n2. Run `docker compose up --build`.\n3. API health: `http://localhost:18080/health`.\n\nNever commit `.env`, passwords, API keys, customer data, or production backups.\n"
       }
     },
     {
@@ -20727,6 +20777,41 @@
         "project_markers": [
           "Dockerfile"
         ]
+      }
+    },
+    {
+      "repository": "ubernie-app",
+      "full_name": "HloniHypnotiseMe/ubernie-app",
+      "category": "specialist_or_reference",
+      "source_type": "C6_NATIVE",
+      "license": null,
+      "updated_at": "2026-12-02T12:40:02Z",
+      "archived": false,
+      "evidence_source": [
+        "github_repository_metadata",
+        "github_readme",
+        "github_package_json"
+      ],
+      "detected_capabilities": [
+        "payments",
+        "documents"
+      ],
+      "evidence": {
+        "readme_excerpt": "# Ubernie — C6 App Builder export\n\nRemote website: https://ubernie.co.za\n\n## Build\n\n1. Install Node.js LTS and Android Studio with Android SDK.\n2. Run npm install.\n3. Run npm run android:add once.\n4. Run npm run sync.\n5. Run npm run open:android, then build and test the APK/AAB in Android Studio.\n\n## Release gate\n\nTest sign-in, navigation, deep links, file uploads/downloads, camera/location permissions, payments, offline behaviour, back navigation, accessibility and small-screen layouts. Configure icons, privacy disclosures, signing keys and store metadata. Never commit signing keys or credentials.\n\nThe website is loaded remotely. This starter does not copy source, bypass access controls, guarantee offline operation or guarantee app-store acceptance. Use only websites you own or are authorised to package. HTTPS is strongly recommended.\n",
+        "package": {
+          "name": "ubernie",
+          "description": null,
+          "scripts": [
+            "android:add",
+            "sync",
+            "open:android",
+            "doctor"
+          ],
+          "dependencies": [
+            "@capacitor/android",
+            "@capacitor/core"
+          ]
+        }
       }
     },
     {
