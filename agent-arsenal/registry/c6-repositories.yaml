@@ -194,3 +194,103 @@ agent_start_order:
   - "For any extraction, record source repo, source component, capability, rationale, dependencies, licence, adaptation, imported files, excluded files, tests and proof per C6-CAPABILITY-EXTRACTION-CONTRACT.yaml."
   - "Inspect the target repository and its current default branch."
   - "Verify tests/build/runtime evidence before declaring success."
+
+start_here_rollout:
+  standard: "docs/REPOSITORY-START-HERE-STANDARD.md"
+  template: "templates/START-HERE.template.md"
+  review_date: "2026-12-08"
+  states:
+    present_on_default_branch: "Root START-HERE.md exists on the repository's recorded default branch at inspection time."
+    draft_pr_open: "Root START-HERE.md or a standard alignment change is proposed in an open draft PR; not yet on the default branch."
+    nested_entrypoint_only: "A nested operational START-HERE exists; a root project entry point is proposed."
+    scope_unconfirmed: "Repository appeared in discovery but ownership/activity/product scope needs confirmation before rollout."
+  repositories:
+    - repo: C6-Group-Final-Website
+      branch: main
+      state: present_on_default_branch
+      note: "Local old checkout inspected separately; its current branch does not contain the main-branch entry point."
+    - repo: C6-Os
+      branch: main
+      state: present_on_default_branch
+      alignment_pr: "C6-Os#32"
+    - repo: Agent-OS
+      branch: main
+      state: present_on_default_branch
+      alignment_pr: "Agent-OS#13"
+    - repo: C6Group.AiOS
+      branch: main
+      state: present_on_default_branch
+    - repo: c6-association-os
+      branch: main
+      state: present_on_default_branch
+    - repo: glta-os
+      branch: main
+      state: present_on_default_branch
+    - repo: thuso-access
+      branch: main
+      state: present_on_default_branch
+    - repo: ubernie
+      branch: main
+      state: present_on_default_branch
+    - repo: C6-Mail-Services
+      branch: main
+      state: draft_pr_open
+      pull_request: "C6-Mail-Services#12"
+    - repo: RemotePay-
+      branch: main
+      state: draft_pr_open
+      pull_request: "RemotePay-#21"
+    - repo: wear-your-art
+      branch: main
+      state: draft_pr_open
+      pull_request: "wear-your-art#10"
+    - repo: c6-saas-core
+      branch: main
+      state: draft_pr_open
+      pull_request: "c6-saas-core#43"
+    - repo: remote-pay-holdings
+      branch: main
+      state: draft_pr_open
+      pull_request: "remote-pay-holdings#3"
+    - repo: domains-manager
+      branch: main
+      state: draft_pr_open
+      pull_request: "domains-manager#2"
+    - repo: c6-deploy
+      branch: main
+      state: nested_entrypoint_only
+      pull_request: "c6-deploy#9"
+      note: "Existing contabo-node01/START-HERE.md preserved; proposed root entry point links to it."
+    - repo: C6-Creator-Suite
+      branch: main
+      state: draft_pr_open
+      pull_request: "C6-Creator-Suite#3"
+    - repo: BBLA-Back-end
+      branch: main
+      state: draft_pr_open
+      pull_request: "BBLA-Back-end#1"
+      note: "Product scope remains UNKNOWN pending owner/source inspection."
+    - repo: BillionMail
+      branch: dev
+      state: draft_pr_open
+      pull_request: "BillionMail#1"
+      note: "C6-managed runtime; upstream provenance, pin and production state require verification."
+    - repo: PROJECT_FIRE
+      branch: master
+      state: draft_pr_open
+      pull_request: "PROJECT_FIRE#1"
+    - repo: Nif
+      branch: main
+      state: draft_pr_open
+      pull_request: "Nif#4"
+      note: "Product/owner scope UNKNOWN; conservative entry point intentionally records unknowns."
+  discovery_exceptions:
+    - repo: c6group-frontend
+      state: scope_unconfirmed
+      note: "Minimal README only; not in the current C6-owned registry."
+    - repo: C6-Group-Video-Generator-AI
+      state: scope_unconfirmed
+      note: "Repository uses master and appears upstream-derived from its README; not in the current C6-owned registry."
+    - repo: ubernie-app
+      state: scope_unconfirmed
+      note: "Separate repository surfaced in search; canonical Ubernie repository is listed above. Confirm whether this is active or legacy."
