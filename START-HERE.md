@@ -12,7 +12,7 @@ Then consult this C6-Os START-HERE and the relevant canonical registries/contrac
 Every C6-owned or actively maintained product/service repository must have its own project-specific root `START-HERE.md`. If one is missing, inspect the target repository's README and actual state, then add the local entry point as a scoped documentation deliverable before material implementation work. Do not blindly copy another project's instructions.
 
 Standard: [Repository START-HERE Standard](docs/REPOSITORY-START-HERE-STANDARD.md)  
-Template: [Project START-HERE Template](../templates/START-HERE.template.md)
+Template: [Project START-HERE Template](templates/START-HERE.template.md)
 
 ## 1. Understand the task
 
