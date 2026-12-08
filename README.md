@@ -2,7 +2,7 @@
 
 ## C6 Agent Operating System
 
-> **START HERE for every C6 build:** [`START-HERE.md`](./START-HERE.md). No implementation should begin before this protocol and the Agent Arsenal are consulted.
+> **For work inside C6-Os:** start with [`START-HERE.md`](./START-HERE.md). **For work inside another C6 product/service repository:** read that target repository's root `START-HERE.md` first, then consult this C6-Os governance entry point and the Agent Arsenal. See [the repository START-HERE standard](./docs/REPOSITORY-START-HERE-STANDARD.md).
 
 > NOTE 2026-11-30: Old external Agent-OS repo link 404'd. Use local `./START-HERE.md` - it is authoritative.
 
