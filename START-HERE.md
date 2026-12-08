@@ -2,6 +2,18 @@
 
 This is the first document an agent should consult before beginning C6 work.
 
+
+## Repository-local START-HERE requirement
+
+When entering a C6 product or service repository, read that repository's root `START-HERE.md` first. It contains the project-specific purpose, boundaries, architecture, safe working procedure, verification requirements and current state. Do not require an agent to enter C6-Os merely to discover how the target project works.
+
+Then consult this C6-Os START-HERE and the relevant canonical registries/contracts before implementation. For work inside C6-Os itself, this file is the target repository's local entry point.
+
+Every C6-owned or actively maintained product/service repository must have its own project-specific root `START-HERE.md`. If one is missing, inspect the target repository's README and actual state, then add the local entry point as a scoped documentation deliverable before material implementation work. Do not blindly copy another project's instructions.
+
+Standard: [Repository START-HERE Standard](docs/REPOSITORY-START-HERE-STANDARD.md)  
+Template: [Project START-HERE Template](../templates/START-HERE.template.md)
+
 ## 1. Understand the task
 
 Determine:
