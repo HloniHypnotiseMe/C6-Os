@@ -185,9 +185,9 @@ controlled_forks:
     fork: true
 
 agent_start_order:
-  - "READ Agent-OS/START-HERE.md — mandatory entry point for every C6 build, repair, deployment, audit, and agent task."
-  - "Read Agent-OS/C6_REPO_STARTING_POINT.md for the detailed C6 system map."
-  - "Read C6-Os/README.md and consult the Agent Arsenal before implementation."
+  - "Read the target product/service repository's root START-HERE.md first. This is the project-specific entry point; if it is missing, inspect the README and repository state, then add a verified local START-HERE before material implementation."
+  - "Read C6-Os/START-HERE.md and C6-Os/README.md; consult the canonical Agent Arsenal and relevant governance contracts before implementation."
+  - "Read Agent-OS/START-HERE.md and Agent-OS/C6_REPO_STARTING_POINT.md when the task changes Agent-OS, shared agent runtime/orchestration, or a C6-wide agent execution protocol. For work inside Agent-OS, its own START-HERE is the target repository entry point."
   - "Read C6-Os/agent-arsenal/registry/c6-repositories.yaml."
   - "Resolve the required capability before selecting an implementation."
   - "Prefer the smallest sufficient existing capability or component; do not copy whole repositories when a narrower extraction is enough."
