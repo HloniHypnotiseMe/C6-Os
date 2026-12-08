@@ -1,6 +1,6 @@
 # C6 START HERE
 
-This is the first document an agent should consult before beginning C6 work.
+This is the canonical C6 governance entry point. For work inside another C6 product or service repository, read that target repository's root `START-HERE.md` first, then consult this file. For work inside C6-Os, this is the target repository's local entry point.
 
 
 ## Repository-local START-HERE requirement
