@@ -329,14 +329,16 @@ Source-level nugget sweep and decisions:
 - `C6-Os`: existing canonical capability registry already lists `web_scraping` via Scrapling, browser automation, sandbox execution, security and permission contracts. C6-Os remains the authority for capability promotion and permissions.
 - `PROJECT_FIRE`: existing mission kernel, capability search, append-only event memory, Reality Engine and CLI are retained as the orchestration/evidence path.
 
-Implemented in PROJECT_FIRE draft PR #2, branch `feat/firestorm-web-intelligence`, latest commit `9eec1d5db709ca36db2f2f9d0b81e04fbbab0f2c`:
+Implemented in PROJECT_FIRE draft PR #2, branch `feat/firestorm-web-intelligence`, latest commit `6907b3ed00a5634f81c1a648d9cf9d5157241116`:
 - bounded same-host breadth-first crawl;
 - robots.txt checks, per-host delay, page/depth/timeout/response-size limits;
 - HTTP(S), public-IP, redirect and cross-host redirect guards;
 - dependency-free HTML extraction for metadata, headings, links, text and JSON-LD;
 - JSONL output and `fire webintel` CLI integration;
+- optional Scrapling CSS-selector adapter for already-fetched HTML (pinned optional package `scrapling==0.4.15`); network policy remains in FIRESTORM;
+- optional SQLite persistence and FTS5 full-text search (`fire websearch`), with LIKE fallback when FTS5 is unavailable;
 - focused GitHub Actions unit workflow passed.
 
-Remaining gates: live public-site crawl tests, DNS-rebinding hardening, provider adapter pins, persistent queue/storage, structured extraction schemas, browser-rendered pages, search/indexing, distributed workers, performance/load tests, deployment and production health. No claim of LIVE or production readiness is made.
+Remaining gates: live public-site crawl tests, DNS-rebinding hardening, Scrapling fetcher/spider integration, provider adapter pins, durable distributed queue/storage, richer structured extraction schemas, browser-rendered pages, distributed workers, performance/load tests, deployment and production health. No claim of LIVE or production readiness is made.
 
 License/provenance: no upstream implementation code is copied. FIRESTORM v0.1 is new PROJECT FIRE code; upstream integrations remain adapters/dependencies subject to exact immutable pinning and their licenses.
