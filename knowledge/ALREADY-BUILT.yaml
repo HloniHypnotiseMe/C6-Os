@@ -459,3 +459,20 @@ reverse_engineering_department:
   capability_category: reverse_engineering
   registered_providers: [ghidra, reverse_skill, idassist]
   verification: "Registry, provider, routing, provenance, department mapping, capability-router CI, and authenticated cross-repository reconciliation are green. Repository evidence enrichment completed for the authenticated estate."
+
+
+  - id: firestorm_public_web_intelligence
+    outcome: "Governed public-web crawling and structured page evidence extraction inside PROJECT FIRE"
+    system: "PROJECT_FIRE/fire/webintel"
+    status: EXISTS
+    branch: "feat/firestorm-web-intelligence"
+    pull_request: 2
+    commit: "9eec1d5db709ca36db2f2f9d0b81e04fbbab0f2c"
+    verification: "Focused GitHub Actions unit workflow passed; live-site crawling, production runtime and scale remain NOT VERIFIED."
+    capabilities:
+      - bounded_same_host_crawling
+      - robots_policy_and_rate_limiting
+      - public_ip_and_redirect_guards
+      - html_metadata_heading_link_and_jsonld_extraction
+      - jsonl_evidence_output
+    notes: "New PROJECT FIRE code; no upstream source copied. Scrapling adapter, browser provider, persistent queues, indexing, distributed execution and deployment remain future verification gates. Firecrawl source is AGPL-3.0 and is not vendored."
