@@ -467,10 +467,10 @@ reverse_engineering_department:
     status: EXISTS
     branch: "feat/firestorm-web-intelligence"
     pull_request: 2
-    commit: "0387135d638cc0b57acdb157246a7ebe60f6c121"
+    commit: "8722cf14ee2548f7d9435bb4d4ec57d0f2f735a7"
     verification: "Focused GitHub Actions unit workflow passed; live-site crawling, production runtime and scale remain NOT VERIFIED."
     capabilities:
-      - bounded_same_host_crawling
+      - bounded_same_host_crawling_with_failed_request_budget
       - robots_policy_and_rate_limiting
       - public_ip_and_redirect_guards
       - html_metadata_heading_link_and_jsonld_extraction
