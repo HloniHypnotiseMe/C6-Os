@@ -310,3 +310,33 @@ Important provenance:
 - Fork license: MIT.
 - Fork parent: `open-gitagent/gitagent`.
 - Fork snapshot inspected: default branch `main`, source pushed 2026-08-20; immutable production pin not yet recorded.
+
+
+## 2026-12-09 — FIRESTORM public-web intelligence foundation
+
+Repository: `HloniHypnotiseMe/PROJECT_FIRE`
+
+Status: **EXISTS / DRAFT PR #2 / FOCUSED CI PASS; LIVE CRAWL NOT VERIFIED**
+
+FIRESTORM is an isolated public-web intelligence subsystem under `fire/webintel`. It deliberately keeps PROJECT FIRE as the mission/orchestration/evaluation/memory layer and does not create a competing C6 capability registry.
+
+Source-level nugget sweep and decisions:
+- `HloniHypnotiseMe/Scrapling`: inspected README, `pyproject.toml`, `scrapling/fetchers/__init__.py`, `scrapling/fetchers/requests.py`, `scrapling/spiders/engine.py` inventory, spider checkpoint/cache/request/result/robots modules inventory, and LICENSE. Its BSD-3-Clause package offers adaptive selectors, HTTP fetchers, browser fetchers, spider concurrency/checkpoint/cache/robots components. **ADAPT / COMPOSE** through a governed provider adapter after exact pin and runtime/security verification; do not enable stealth fetchers as an evasion default.
+- `HloniHypnotiseMe/firecrawl`: inspected README, API package manifest and LICENSE. It exposes search/scrape/crawl/map/batch/interact/agent features and a distributed worker/queue architecture. Its repository LICENSE is AGPL-3.0. **RESEARCH / EXTERNAL SERVICE ADAPTER ONLY** pending a deliberate AGPL/commercial deployment decision; no source was copied into FIRESTORM.
+- `HloniHypnotiseMe/crawlee`: inspected README. Useful queue/storage/retry/hooks and HTTP/browser crawler patterns; Apache-2.0 stated in README. **RESEARCH / ADAPT PATTERNS**, not a Python runtime dependency.
+- `HloniHypnotiseMe/scrapy`: license inspected (BSD-style); source README retrieval was unavailable during this sweep. **RESEARCH**, not selected as an implementation dependency.
+- `browser-use`: inspected README and `pyproject.toml`; AI browser-agent interaction and tool/model integration, MIT license declared in package metadata. **ADAPT** later behind explicit browser permission and per-domain policy; not part of v0.1 execution.
+- `C6-Os`: existing canonical capability registry already lists `web_scraping` via Scrapling, browser automation, sandbox execution, security and permission contracts. C6-Os remains the authority for capability promotion and permissions.
+- `PROJECT_FIRE`: existing mission kernel, capability search, append-only event memory, Reality Engine and CLI are retained as the orchestration/evidence path.
+
+Implemented in PROJECT_FIRE draft PR #2, branch `feat/firestorm-web-intelligence`, latest commit `9eec1d5db709ca36db2f2f9d0b81e04fbbab0f2c`:
+- bounded same-host breadth-first crawl;
+- robots.txt checks, per-host delay, page/depth/timeout/response-size limits;
+- HTTP(S), public-IP, redirect and cross-host redirect guards;
+- dependency-free HTML extraction for metadata, headings, links, text and JSON-LD;
+- JSONL output and `fire webintel` CLI integration;
+- focused GitHub Actions unit workflow passed.
+
+Remaining gates: live public-site crawl tests, DNS-rebinding hardening, provider adapter pins, persistent queue/storage, structured extraction schemas, browser-rendered pages, search/indexing, distributed workers, performance/load tests, deployment and production health. No claim of LIVE or production readiness is made.
+
+License/provenance: no upstream implementation code is copied. FIRESTORM v0.1 is new PROJECT FIRE code; upstream integrations remain adapters/dependencies subject to exact immutable pinning and their licenses.
