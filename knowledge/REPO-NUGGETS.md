@@ -329,7 +329,7 @@ Source-level nugget sweep and decisions:
 - `C6-Os`: existing canonical capability registry already lists `web_scraping` via Scrapling, browser automation, sandbox execution, security and permission contracts. C6-Os remains the authority for capability promotion and permissions.
 - `PROJECT_FIRE`: existing mission kernel, capability search, append-only event memory, Reality Engine and CLI are retained as the orchestration/evidence path.
 
-Implemented in PROJECT_FIRE draft PR #2, branch `feat/firestorm-web-intelligence`, latest commit `6907b3ed00a5634f81c1a648d9cf9d5157241116`:
+Implemented in PROJECT_FIRE draft PR #2, branch `feat/firestorm-web-intelligence`, latest commit `0387135d638cc0b57acdb157246a7ebe60f6c121`:
 - bounded same-host breadth-first crawl;
 - robots.txt checks, per-host delay, page/depth/timeout/response-size limits;
 - HTTP(S), public-IP, redirect and cross-host redirect guards;
@@ -342,3 +342,24 @@ Implemented in PROJECT_FIRE draft PR #2, branch `feat/firestorm-web-intelligence
 Remaining gates: live public-site crawl tests, DNS-rebinding hardening, Scrapling fetcher/spider integration, provider adapter pins, durable distributed queue/storage, richer structured extraction schemas, browser-rendered pages, distributed workers, performance/load tests, deployment and production health. No claim of LIVE or production readiness is made.
 
 License/provenance: no upstream implementation code is copied. FIRESTORM v0.1 is new PROJECT FIRE code; upstream integrations remain adapters/dependencies subject to exact immutable pinning and their licenses.
+
+
+## 2026-12-09 — Extended FIRESTORM provider sweep
+
+Additional C6-owned repository nuggets inspected after the initial FIRESTORM baseline:
+
+- `HloniHypnotiseMe/crawl4ai`: README, `pyproject.toml`, `crawl4ai/async_webcrawler.py`, `crawl4ai/async_dispatcher.py` and source inventory for `async_database.py`, `adaptive_crawler.py`, `antibot_detector.py`. Concrete capabilities: async browser crawler lifecycle, single/many URL execution, cache, markdown/extraction strategies, deep crawling, URL seeding, domain mapping, memory-adaptive dispatch and per-domain exponential backoff. Apache-2.0, but the manifest brings a large Playwright/Patchright/stealth/LLM/data dependency stack. **RESEARCH / ADAPT AFTER SECURITY REVIEW**, not selected for v0.1.
+- `HloniHypnotiseMe/stagehand`: README, workspace manifest and Python SDK README. Concrete nuggets: async browser lifecycle, act/observe, deterministic Playwright-style locators, Pydantic-model extraction, iframe/shadow-DOM handling, and network-level security. MIT. **PREFERRED CANDIDATE** for a separate, permissioned JS/browser adapter; not activated yet.
+- `HloniHypnotiseMe/Scrapegraph-ai`: README, MIT LICENSE and `scrapegraphai/graphs/base_graph.py`. Concrete nugget: directed node/edge execution graph, configurable entry point, conditional nodes and LLM callback manager for schema-oriented extraction. **ADAPT / COMPOSE** after prompt-injection, cost, schema-validation and evidence-linking controls.
+- `HloniHypnotiseMe/deepcrawl`: README, root/package manifests and worker-v0 manifest. Concrete nuggets: Cloudflare Worker API, Puppeteer, HTML parsing, Markdown conversion, rate limiting, Redis, D1 and hierarchical link-tree context. README explicitly warns against production use during rapid development. **RESEARCH ONLY** until stable release and security review.
+- `HloniHypnotiseMe/ArchiveBox`: README, `pyproject.toml` and `archivebox/core/models.py`. Concrete nuggets: crawl/snapshot models, plugin discovery, worker queues, self-hosted preservation, HTML/PDF/WARC/SQLite output. MIT; inspected branch requires Python >=3.13. **OPTIONAL ARCHIVE SINK**, separate service; do not import its full Django application into FIRE.
+- `HloniHypnotiseMe/wayback-machine-scraper`: README, setup.py and `wayback_machine_scraper/mirror_spider.py`. Concrete nugget: Scrapy middleware-based retrieval of historical Wayback snapshots with timestamped content. ISC. **ADAPT** for historical evidence ingestion as a separate source; never treat archive snapshots as current live data.
+- `HloniHypnotiseMe/Agent-Reach`: README, `pyproject.toml`, `agent_reach/core.py`, config/doctor and backend inventory. It is primarily an installer/health-check layer for upstream platform tools (search, social, video, browser/cookie integrations), not a unified scraper runtime. MIT. Cookie/session and platform-specific connectors require explicit authorization and secret isolation. **RESEARCH / SELECTIVE TOOL DISCOVERY**, not a core dependency.
+- `HloniHypnotiseMe/apify-mcp-server`: README and package manifest. Dynamic actor discovery, actor input schemas, execution and structured dataset results; marketplace model. **OPTIONAL CONNECTOR** with actor provenance, pricing and data-use policy checks.
+- `HloniHypnotiseMe/firecrawl-mcp-server`: README and package manifest. Search, scrape, map, crawl, browser interaction, monitor and research tools. MCP package declares MIT but depends on the Firecrawl package; core Firecrawl repo is AGPL-3.0. **EXTERNAL ADAPTER ONLY** until dependency-license obligations are deliberately accepted.
+- `HloniHypnotiseMe/brightdata-mcp`, `serpapi-mcp`, `exa-mcp-server`: README review shows hosted search/extraction/browser services with credentials, quotas and usage cost. **OPTIONAL PROVIDER ADAPTERS**, never assumed free or default.
+- `HloniHypnotiseMe/open-seo` and `seo-audit-skill`: README and package manifest review shows keyword/rank/backlink/site-audit workflows and SEOmator's 332-rule technical audit, JS rendering, CWV and AI/GEO checks. Existing `open-seo-mcp-skills` already provides SEO skill workflows. **REUSE SELECTED AUDIT RULES / SKILLS**, account for DataForSEO costs and do not rebuild the SEO product.
+- `HloniHypnotiseMe/Antibot-Detector`: README review shows DOM/network/payload/fingerprint detection for Cloudflare, Akamai, DataDome and CAPTCHA presence. **DIAGNOSTICS ONLY**: use block detection to stop/escalate, not to evade.
+- `HloniHypnotiseMe/camofox-browser`, `CloakBrowser`, `camoufox`: anti-detection/fingerprint manipulation focus. **NOT ENABLED** in FIRESTORM; no stealth or access-control bypass path is authorized.
+
+The full provider decision matrix and phased plan is documented in `PROJECT_FIRE/docs/FIRESTORM-PROVIDERS.md` on draft PR #2. Current FIRESTORM latest commit: `0387135d638cc0b57acdb157246a7ebe60f6c121`. Focused unit CI remains successful; live crawling and production provider activation remain unverified.
