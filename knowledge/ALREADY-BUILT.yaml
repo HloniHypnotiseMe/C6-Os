@@ -467,7 +467,7 @@ reverse_engineering_department:
     status: EXISTS
     branch: "feat/firestorm-web-intelligence"
     pull_request: 2
-    commit: "6907b3ed00a5634f81c1a648d9cf9d5157241116"
+    commit: "0387135d638cc0b57acdb157246a7ebe60f6c121"
     verification: "Focused GitHub Actions unit workflow passed; live-site crawling, production runtime and scale remain NOT VERIFIED."
     capabilities:
       - bounded_same_host_crawling
@@ -477,4 +477,5 @@ reverse_engineering_department:
       - jsonl_evidence_output
       - optional_scrapling_css_extraction
       - optional_sqlite_fts5_persistence_and_search
-    notes: "New PROJECT FIRE code; no upstream source copied. Scrapling fetcher/spider integration, browser provider, distributed persistent queues, distributed execution and deployment remain future verification gates. Optional SQLite indexing/search exists and its unit tests pass. Firecrawl source is AGPL-3.0 and is not vendored."
+      - provider_selection_matrix_and_source_nugget_sweep
+    notes: "New PROJECT FIRE code; no upstream source copied. Scrapling spider/fetcher runtime integration, Stagehand/Crawl4AI browser providers, distributed persistent queues, distributed execution and deployment remain future verification gates. Optional SQLite indexing/search and Scrapling adaptive CSS extraction are present; provider CI is green. Live crawling remains unverified. Firecrawl source is AGPL-3.0 and is not vendored."
