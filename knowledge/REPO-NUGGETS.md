@@ -329,8 +329,8 @@ Source-level nugget sweep and decisions:
 - `C6-Os`: existing canonical capability registry already lists `web_scraping` via Scrapling, browser automation, sandbox execution, security and permission contracts. C6-Os remains the authority for capability promotion and permissions.
 - `PROJECT_FIRE`: existing mission kernel, capability search, append-only event memory, Reality Engine and CLI are retained as the orchestration/evidence path.
 
-Implemented in PROJECT_FIRE draft PR #2, branch `feat/firestorm-web-intelligence`, latest commit `0387135d638cc0b57acdb157246a7ebe60f6c121`:
-- bounded same-host breadth-first crawl;
+Implemented in PROJECT_FIRE draft PR #2, branch `feat/firestorm-web-intelligence`, latest commit `8722cf14ee2548f7d9435bb4d4ec57d0f2f735a7`:
+- bounded same-host breadth-first crawl with max-page budgets counting failed fetches as well as successful pages;
 - robots.txt checks, per-host delay, page/depth/timeout/response-size limits;
 - HTTP(S), public-IP, redirect and cross-host redirect guards;
 - dependency-free HTML extraction for metadata, headings, links, text and JSON-LD;
@@ -362,4 +362,4 @@ Additional C6-owned repository nuggets inspected after the initial FIRESTORM bas
 - `HloniHypnotiseMe/Antibot-Detector`: README review shows DOM/network/payload/fingerprint detection for Cloudflare, Akamai, DataDome and CAPTCHA presence. **DIAGNOSTICS ONLY**: use block detection to stop/escalate, not to evade.
 - `HloniHypnotiseMe/camofox-browser`, `CloakBrowser`, `camoufox`: anti-detection/fingerprint manipulation focus. **NOT ENABLED** in FIRESTORM; no stealth or access-control bypass path is authorized.
 
-The full provider decision matrix and phased plan is documented in `PROJECT_FIRE/docs/FIRESTORM-PROVIDERS.md` on draft PR #2. Current FIRESTORM latest commit: `0387135d638cc0b57acdb157246a7ebe60f6c121`. Focused unit CI remains successful; live crawling and production provider activation remain unverified.
+The full provider decision matrix and phased plan is documented in `PROJECT_FIRE/docs/FIRESTORM-PROVIDERS.md` on draft PR #2. Current FIRESTORM latest commit: `8722cf14ee2548f7d9435bb4d4ec57d0f2f735a7`. The crawl-budget regression test and full focused CI workflow pass. Focused unit CI remains successful; live crawling and production provider activation remain unverified.
