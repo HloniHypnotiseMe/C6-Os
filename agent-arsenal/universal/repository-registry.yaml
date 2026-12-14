@@ -2,7 +2,7 @@ schema_version: "1.0"
 registry_id: c6-universal-agent-arsenal
 purpose: "Universal quick-reference for C6-Os, C6Group.AiOS, and connected C6 agents."
 source: "HloniHypnotiseMe GitHub profile fork inventory + C6 internal repositories"
-last_reconciled: "2026-12-07"
+last_reconciled: "2026-12-14"
 
 rules:
   - "Consult this registry before building, installing, or selecting a provider."
@@ -129,6 +129,14 @@ capabilities:
     - activepieces
     - MeiGen-AI-Design-MCP
     - google-ads-write-mcp
+    - apify-mcp-server
+    - exa-mcp-server
+    - mcp
+    - mcp-server
+    - oxylabs-mcp
+    - scrapegraph-mcp
+    - serpapi-mcp
+    - webclaw
   memory_rag:
     - Acontext
     - anything-llm
@@ -200,6 +208,9 @@ capabilities:
     - yt-dlp
     - Agent-OS
     - wayback-machine-scraper
+    - patchright-enhanced
+    - Scrapegraph-ai
+    - scraping-apis-for-devs
   voice_audio:
     - chatterbox
     - ChatTTS-ui
@@ -357,6 +368,7 @@ capabilities:
     - surya
     - thoth-blueprint
     - langgraph
+    - agent-traffic-analytics
   learning_reference:
     - 30-seconds-of-code
     - andrej-karpathy-skills
@@ -574,6 +586,7 @@ capabilities:
     - ClawRouter
     - kepler.gl
     - Vibe-Skills
+    - firecrawl-mcp-server
   marketing_growth:
     - awesome-ai-lead-generation
     - awesome-launch-platforms
@@ -596,6 +609,7 @@ capabilities:
     - OpenOutreach
     - OpenOutSend
     - sellbird
+    - google-maps-scraper
   productivity_office:
     - ModernWMS
     - plane
@@ -717,3 +731,4 @@ security_notes:
     - C6-App-Builder
     - C6-Media-OS
     - ubernie-app
+    - FIRESTORM
