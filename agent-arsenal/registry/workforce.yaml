@@ -80,6 +80,11 @@ workers:
     layer: workflow
     capability: gitagent_admission
     status: active
+  - id: c6_local_model
+    role: engineering
+    layer: agent
+    capability: model_runtime
+    status: registered
 admission:
   required: [capability_resolution, provenance, permissions, evidence_contract, verification_plan]
   forbidden: [duplicate_existing_capability, blind_upstream_copy, unapproved_production_mutation]
