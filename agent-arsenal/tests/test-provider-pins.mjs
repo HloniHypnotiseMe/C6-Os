@@ -9,3 +9,15 @@ assert.ok(result.productionActiveProviders.includes("c6_os"), "C6-Os must be exp
 assert.ok(Array.isArray(result.unPinnedProductionProviders));
 assert.equal(result.unPinnedProductionProviders.length,0);
 console.log("provider pin gate: PASS (only explicitly production-active providers require immutable pins)");
+
+
+const providersText=fs.readFileSync("agent-arsenal/registry/providers.yaml","utf8");
+const capabilitiesText=fs.readFileSync("agent-arsenal/registry/capabilities.yaml","utf8");
+const workforceText=fs.readFileSync("agent-arsenal/registry/workforce.yaml","utf8");
+const fabricText=fs.readFileSync("agent-arsenal/registry/provider-fabric.yaml","utf8");
+assert.match(providersText,/id: ollama_local[\\s\\S]*?production_active: false/);
+assert.match(capabilitiesText,/id: model_runtime[\\s\\S]*?providers: \\[lobehub, c6_os, ollama_local\\]/);
+assert.match(workforceText,/id: c6_local_model[\\s\\S]*?capability: model_runtime[\\s\\S]*?status: registered/);
+assert.match(fabricText,/id: c6_local_model_inference[\\s\\S]*?provider: ollama_local[\\s\\S]*?approval: \\[mission_plan_approval\\]/);
+assert.match(providersText,/id: c6_os[\\s\\S]*?pin: "42efcf26965157cfa1a0b2a4482d8a02454fec36"/);
+console.log("local Ollama governance binding: PASS (registered, not production-active)");
