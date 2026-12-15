@@ -250,7 +250,7 @@ providers:
     risk: controlled
     permissions: [filesystem_read, filesystem_write, network]
     runtime: vps
-    pin: "a88dae559ee85686eeb3cbd6834492ac9b4fc1fe"
+    pin: "42efcf26965157cfa1a0b2a4482d8a02454fec36"
     production_active: true
 
   - id: n8n
@@ -560,3 +560,18 @@ providers:
     runtime: vps
     pin: null
     provenance_note: "C6-owned MIT fork of open-gitagent/gitagent. Source sweep on 2026-10-02 found reusable git-native agent definition, memory, tools, skills, hooks, plugins, MCP, sub-agent discovery, repo-session, compliance/audit, scheduling, telemetry and learning mechanisms. Adapt the smallest sufficient components; C6-Os remains authority/governance plane."
+
+  - id: ollama_local
+    name: Ollama Local
+    category: model_runtime
+    source: https://github.com/ollama/ollama
+    source_type: upstream
+    registry_status: registered
+    local_presence: confirmed
+    capabilities: [model_runtime]
+    risk: controlled
+    permissions: [model_execution]
+    runtime: vps
+    pin: null
+    production_active: false
+    provenance_note: "Host Ollama 0.40.19 and Qwen3 1.7B/4B were observed in the C6 VPS inventory. Private relay inference was proven from Mission Control, but the authenticated relay rollout and immutable production model/provider pin remain separate acceptance gates."
