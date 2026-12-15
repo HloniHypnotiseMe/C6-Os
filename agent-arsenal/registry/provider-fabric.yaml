@@ -38,6 +38,14 @@ bindings:
     permissions: [network, credentials_vault, filesystem_read, filesystem_write]
     approval: [credentialed_external_actions]
     evidence: [workflow_execution, external_response, audit_log]
+  - id: c6_local_model_inference
+    worker: c6_local_model
+    capability: model_runtime
+    provider: ollama_local
+    runtime: vps
+    permissions: [model_execution]
+    approval: [mission_plan_approval]
+    evidence: [model_response, inference_metadata, mission_execution_receipt]
 policy:
   forbidden:
     - unregistered_provider
