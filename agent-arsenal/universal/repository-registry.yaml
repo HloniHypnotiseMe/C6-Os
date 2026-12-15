@@ -728,7 +728,9 @@ security_notes:
   - "Financial/trading repositories are research or controlled integrations until separately approved."
   - "Healthcare/personal-data repositories are not automatically part of C6 product scope."
   - "C6 internal repositories must remain distinguishable from third-party upstream projects."
-    - C6-App-Builder
-    - C6-Media-OS
-    - ubernie-app
-    - FIRESTORM
+
+internal_repositories:
+  - C6-App-Builder
+  - C6-Media-OS
+  - ubernie-app
+  - FIRESTORM
