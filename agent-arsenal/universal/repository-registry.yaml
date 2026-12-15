@@ -696,6 +696,10 @@ internal_repositories:
     - weather_forecast_app
     - luxand-llm-sdk
     - shala-creations-website
+    - C6-App-Builder
+    - C6-Media-OS
+    - ubernie-app
+    - FIRESTORM
 c6_platform:
     - C6-Os
     - C6Group.AiOS
@@ -729,8 +733,3 @@ security_notes:
   - "Healthcare/personal-data repositories are not automatically part of C6 product scope."
   - "C6 internal repositories must remain distinguishable from third-party upstream projects."
 
-internal_repositories:
-  - C6-App-Builder
-  - C6-Media-OS
-  - ubernie-app
-  - FIRESTORM
