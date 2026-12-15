@@ -256,7 +256,7 @@ capabilities:
 
   - id: model_runtime
     purpose: "Abstract multiple model providers, model parameters, tool calls, errors and usage handling behind one runtime."
-    providers: [lobehub, c6_os]
+    providers: [lobehub, c6_os, ollama_local]
 
   - id: tool_runtime
     purpose: "Provide reusable tool execution primitives for agents."
