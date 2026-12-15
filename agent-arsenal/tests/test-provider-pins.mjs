@@ -20,6 +20,7 @@ const fabricText=fs.readFileSync("agent-arsenal/registry/provider-fabric.yaml","
 assert.ok(providersText.includes("id: ollama_local"));
 assert.ok(providersText.includes("production_active: false"));
 assert.ok(capabilitiesText.includes("providers: [lobehub, c6_os, ollama_local]"));
+assert.ok(workforceText.includes("software_architecture, model_runtime"));
 assert.ok(workforceText.includes("id: c6_local_model"));
 assert.ok(workforceText.includes("capability: model_runtime"));
 assert.ok(fabricText.includes("id: c6_local_model_inference"));
