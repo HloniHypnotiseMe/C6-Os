@@ -38,8 +38,9 @@ This package defines the governed build gate for new C6 products and material pr
 
 - Structural validator, approval-record helper and Build Entry tests: PASS in GitHub Actions run [50009152781](https://github.com/HloniHypnotiseMe/C6-Os/actions/runs/50009152781). The separate source-commit CLI wiring is being exercised in the next workflow run.
 - Approval-record helper and tests: IMPLEMENTED; CI execution on the latest commit is not yet observed.
-- Mission Control runtime identity: BLOCKED. Source inspection found optional shared dashboard-token enforcement and no verified human principal/role provider in the inspected approval route.
-- Runtime admission, dashboard UI and production rollout: NOT IMPLEMENTED/NOT VERIFIED.
+- Mission Control runtime identity and admission: IMPLEMENTED ON C6Group.AiOS FEATURE BRANCH; not deployed. C6 Group /api/v1/auth/me is used for active-user introspection; Product Owner is a server-side allowlist of C6 Group ADMIN user IDs.
+- Runtime API, approval ledger, MissionPlan linkage and existing Mission Control UI: implemented and CI-verified on runtime branch commit `8f55891a12a38bd24d05d11ae77140920948fa2e`, run [50011061859](https://github.com/HloniHypnotiseMe/C6Group.AiOS/actions/runs/50011061859) (65 tests plus dashboard JavaScript syntax check).
+- Production configuration, C6-Os read-only mount/source pin, real identity API access, persistent volume/backup and deployment: NOT VERIFIED.
 
 ## Ownership
 
