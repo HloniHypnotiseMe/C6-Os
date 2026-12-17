@@ -36,10 +36,10 @@ This package defines the governed build gate for new C6 products and material pr
 
 ## Verification state
 
-- Structural validator, approval-record helper and Build Entry tests: PASS in latest GitHub Actions run [50012809993](https://github.com/HloniHypnotiseMe/C6-Os/actions/runs/50012809993) on commit `ef0782d2b890d843261aaa57f1c1cb5d1e7a063b`, with the exact GitHub source commit supplied to validation.
-- Approval-record helper and tests: IMPLEMENTED; latest C6-Os CI is being rerun after adding runtime repository/ref binding.
+- Structural validator, approval-record helper and Build Entry tests: PASS in latest GitHub Actions run [50014626771](https://github.com/HloniHypnotiseMe/C6-Os/actions/runs/50014626771) on commit `8e5b4845d31706db0f0ed519340dfe6ad410773d`, with the exact GitHub source commit supplied to validation.
+- Approval-record helper and tests: IMPLEMENTED; latest C6-Os CI run 50014626771 passed after adding runtime repository/ref binding.
 - Mission Control runtime identity and admission: IMPLEMENTED ON C6Group.AiOS FEATURE BRANCH; not deployed. C6 Group /api/v1/auth/me is used for active-user introspection; Product Owner is a server-side allowlist of C6 Group ADMIN user IDs.
-- Runtime API, approval ledger, MissionPlan linkage and existing Mission Control UI: implemented and CI-verified on runtime branch `feature/c6-peg-runtime-rebased`, commit `161b48c39099435bb1439fd9e5df4b906f7f56cf`, run [50013133958](https://github.com/HloniHypnotiseMe/C6Group.AiOS/actions/runs/50013133958) (72 tests including the current-main tenant persistence suite plus dashboard JavaScript syntax check).
+- Runtime API, approval ledger, MissionPlan linkage and existing Mission Control UI: implemented and CI-verified on runtime branch `feature/c6-peg-runtime-rebased`, commit `0e29fcb9e45dff5540fed87dff9f02d778601141`, run [50014706945](https://github.com/HloniHypnotiseMe/C6Group.AiOS/actions/runs/50014706945) (74 tests including current-main tenant persistence and dual-repository target-scope checks plus dashboard JavaScript syntax check).
 - Production configuration, C6-Os read-only mount/source pin, real identity API access, persistent volume/backup and deployment: NOT VERIFIED.
 
 ## Ownership
