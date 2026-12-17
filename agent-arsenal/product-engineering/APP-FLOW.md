@@ -9,7 +9,11 @@
 
 Product Owner, Product Analyst, Architect, UX Designer, Data Architect, Engineering Agent, Independent QA, Release Authority.
 
-## 2. Primary journey: new product or material change
+## 2. Repository scope
+
+This first dogfood project is cross-repository: C6-Os owns the canonical specification/validator contract, while C6Group.AiOS owns the Mission Control runtime implementation. The specification review and approval screen must display both repository/ref pairs, and the implementation mission must target the approved runtime pair.
+
+## 3. Primary journey: new product or material change
 
 1. Start Build: user submits objective, product/repository, target branch, business outcome, risk and constraints.
 2. Reconnaissance: Build Entry checks target START-HERE, C6-Os contracts, prior build knowledge, repository structure, tests and reusable capabilities.
