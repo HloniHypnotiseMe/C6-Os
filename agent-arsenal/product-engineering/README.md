@@ -36,7 +36,7 @@ This package defines the governed build gate for new C6 products and material pr
 
 ## Verification state
 
-- Structural validator and Build Entry tests: PASS on commit `ca3dc7c574fd81ae639524ecfb55fa3a5e96f702`, GitHub Actions run [50007184043](https://github.com/HloniHypnotiseMe/C6-Os/actions/runs/50007184043).
+- Structural validator, approval-record helper and Build Entry tests: PASS in GitHub Actions run [50009152781](https://github.com/HloniHypnotiseMe/C6-Os/actions/runs/50009152781). The separate source-commit CLI wiring is being exercised in the next workflow run.
 - Approval-record helper and tests: IMPLEMENTED; CI execution on the latest commit is not yet observed.
 - Mission Control runtime identity: BLOCKED. Source inspection found optional shared dashboard-token enforcement and no verified human principal/role provider in the inspected approval route.
 - Runtime admission, dashboard UI and production rollout: NOT IMPLEMENTED/NOT VERIFIED.
