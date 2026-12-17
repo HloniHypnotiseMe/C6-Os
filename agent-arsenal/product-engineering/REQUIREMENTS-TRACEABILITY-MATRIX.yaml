@@ -23,6 +23,8 @@ requirements:
     design_refs: [APP_FLOW, BACKEND_SCHEMA]
     implementation_phase: 2
     verification: "Project creation validation and API tests"
+    acceptance_criteria: "The PEG-FR-001 outcome is demonstrated by its stated verification method, with a recorded pass/fail result and evidence reference."
+    implementation_task: "Implement PEG-FR-001: Create a project/change record with objective, repository, target ref, owner and risk."
     status: DRAFT
   - id: PEG-FR-002
     priority: MUST
@@ -31,6 +33,8 @@ requirements:
     design_refs: [APP_FLOW, BACKEND_SCHEMA]
     implementation_phase: 2
     verification: "Negative tests for each missing artifact"
+    acceptance_criteria: "The PEG-FR-002 outcome is demonstrated by its stated verification method, with a recorded pass/fail result and evidence reference."
+    implementation_task: "Implement PEG-FR-002: Require all six specification artifacts before project approval."
     status: DRAFT
   - id: PEG-FR-003
     priority: MUST
@@ -39,6 +43,8 @@ requirements:
     design_refs: [APP_FLOW, BACKEND_SCHEMA]
     implementation_phase: 2
     verification: "RTM schema and reference-integrity tests"
+    acceptance_criteria: "The PEG-FR-003 outcome is demonstrated by its stated verification method, with a recorded pass/fail result and evidence reference."
+    implementation_task: "Implement PEG-FR-003: Require an RTM linking requirements to acceptance criteria, design, implementation and verification."
     status: DRAFT
   - id: PEG-FR-004
     priority: MUST
@@ -47,6 +53,8 @@ requirements:
     design_refs: [TRD, BACKEND_SCHEMA]
     implementation_phase: 2
     verification: "Validator unit and malformed-input tests"
+    acceptance_criteria: "The PEG-FR-004 outcome is demonstrated by its stated verification method, with a recorded pass/fail result and evidence reference."
+    implementation_task: "Implement PEG-FR-004: Validate artifact structure, metadata, identifiers and references deterministically."
     status: DRAFT
   - id: PEG-FR-005
     priority: MUST
@@ -55,6 +63,8 @@ requirements:
     design_refs: [APP_FLOW, UI_DESIGN_GUIDE]
     implementation_phase: 2
     verification: "Review-state and conflict-blocking tests"
+    acceptance_criteria: "The PEG-FR-005 outcome is demonstrated by its stated verification method, with a recorded pass/fail result and evidence reference."
+    implementation_task: "Implement PEG-FR-005: Block approval when a critical cross-document conflict remains unresolved."
     status: DRAFT
   - id: PEG-FR-006
     priority: MUST
@@ -63,6 +73,8 @@ requirements:
     design_refs: [TRD, BACKEND_SCHEMA]
     implementation_phase: 2
     verification: "Determinism and content-mutation hash tests"
+    acceptance_criteria: "The PEG-FR-006 outcome is demonstrated by its stated verification method, with a recorded pass/fail result and evidence reference."
+    implementation_task: "Implement PEG-FR-006: Calculate a deterministic SHA-256 hash for the complete specification set."
     status: DRAFT
   - id: PEG-FR-007
     priority: MUST
@@ -71,6 +83,8 @@ requirements:
     design_refs: [TRD, APP_FLOW, BACKEND_SCHEMA]
     implementation_phase: 2
     verification: "Approval identity, hash-match and rejection tests"
+    acceptance_criteria: "The PEG-FR-007 outcome is demonstrated by its stated verification method, with a recorded pass/fail result and evidence reference."
+    implementation_task: "Implement PEG-FR-007: Bind human Product Owner approval to the exact specification hash and source commit."
     status: DRAFT
   - id: PEG-FR-008
     priority: MUST
@@ -79,6 +93,8 @@ requirements:
     design_refs: [TRD, APP_FLOW]
     implementation_phase: 3
     verification: "Stale-approval negative tests"
+    acceptance_criteria: "The PEG-FR-008 outcome is demonstrated by its stated verification method, with a recorded pass/fail result and evidence reference."
+    implementation_task: "Implement PEG-FR-008: Invalidate specification approval when any required artifact, RTM or approved scope changes."
     status: DRAFT
   - id: PEG-FR-009
     priority: MUST
@@ -87,6 +103,8 @@ requirements:
     design_refs: [TRD, BACKEND_SCHEMA]
     implementation_phase: 3
     verification: "Mission admission positive and negative tests"
+    acceptance_criteria: "The PEG-FR-009 outcome is demonstrated by its stated verification method, with a recorded pass/fail result and evidence reference."
+    implementation_task: "Implement PEG-FR-009: Require implementation missions to reference the approved specification hash and approved requirement IDs."
     status: DRAFT
   - id: PEG-FR-010
     priority: MUST
@@ -95,6 +113,8 @@ requirements:
     design_refs: [TRD, BACKEND_SCHEMA]
     implementation_phase: 3
     verification: "Existing regression suite plus STOP_ALL and evidence tests"
+    acceptance_criteria: "The PEG-FR-010 outcome is demonstrated by its stated verification method, with a recorded pass/fail result and evidence reference."
+    implementation_task: "Implement PEG-FR-010: Preserve Mission Control plan-hash approval, STOP_ALL, registered action allowlists and evidence requirements."
     status: DRAFT
   - id: PEG-FR-011
     priority: MUST
@@ -103,6 +123,8 @@ requirements:
     design_refs: [TRD, APP_FLOW, UI_DESIGN_GUIDE]
     implementation_phase: 5
     verification: "QA state and evidence contract tests"
+    acceptance_criteria: "The PEG-FR-011 outcome is demonstrated by its stated verification method, with a recorded pass/fail result and evidence reference."
+    implementation_task: "Implement PEG-FR-011: Independent QA records distinct test and verification outcomes with evidence references."
     status: DRAFT
   - id: PEG-FR-012
     priority: MUST
@@ -111,6 +133,8 @@ requirements:
     design_refs: [TRD, APP_FLOW, BACKEND_SCHEMA]
     implementation_phase: 3
     verification: "Change-impact and re-approval tests"
+    acceptance_criteria: "The PEG-FR-012 outcome is demonstrated by its stated verification method, with a recorded pass/fail result and evidence reference."
+    implementation_task: "Implement PEG-FR-012: Material changes create a new specification hash and require re-approval."
     status: DRAFT
   - id: PEG-NFR-001
     priority: MUST
@@ -119,6 +143,8 @@ requirements:
     design_refs: [TRD, UI_DESIGN_GUIDE]
     implementation_phase: 2
     verification: "Architecture review and repository diff audit"
+    acceptance_criteria: "The PEG-NFR-001 outcome is demonstrated by its stated verification method, with a recorded pass/fail result and evidence reference."
+    implementation_task: "Implement PEG-NFR-001: Reuse existing C6 governance, runtime, dashboard and evidence assets without creating parallel control planes."
     status: DRAFT
   - id: PEG-NFR-002
     priority: MUST
@@ -127,6 +153,8 @@ requirements:
     design_refs: [TRD, APP_FLOW, BACKEND_SCHEMA]
     implementation_phase: 3
     verification: "Authorization-boundary negative tests"
+    acceptance_criteria: "The PEG-NFR-002 outcome is demonstrated by its stated verification method, with a recorded pass/fail result and evidence reference."
+    implementation_task: "Implement PEG-NFR-002: No consequential production action is authorized by specification approval alone."
     status: DRAFT
   - id: PEG-NFR-003
     priority: MUST
@@ -135,6 +163,8 @@ requirements:
     design_refs: [TRD, BACKEND_SCHEMA]
     implementation_phase: 3
     verification: "Audit event and evidence persistence tests"
+    acceptance_criteria: "The PEG-NFR-003 outcome is demonstrated by its stated verification method, with a recorded pass/fail result and evidence reference."
+    implementation_task: "Implement PEG-NFR-003: All material state transitions are auditable and evidence-linked."
     status: DRAFT
   - id: PEG-NFR-004
     priority: MUST
@@ -143,6 +173,8 @@ requirements:
     design_refs: [TRD, BACKEND_SCHEMA]
     implementation_phase: 3
     verification: "Missing contract and unavailable approval negative tests"
+    acceptance_criteria: "The PEG-NFR-004 outcome is demonstrated by its stated verification method, with a recorded pass/fail result and evidence reference."
+    implementation_task: "Implement PEG-NFR-004: The workflow fails closed when canonical contracts or approval evidence are unavailable."
     status: DRAFT
   - id: PEG-NFR-005
     priority: SHOULD
@@ -151,6 +183,8 @@ requirements:
     design_refs: [APP_FLOW, UI_DESIGN_GUIDE]
     implementation_phase: 4
     verification: "Dashboard API and UI state tests"
+    acceptance_criteria: "The PEG-NFR-005 outcome is demonstrated by its stated verification method, with a recorded pass/fail result and evidence reference."
+    implementation_task: "Implement PEG-NFR-005: The existing dashboard presents gate state, blockers, artifacts, traceability and evidence accessibly."
     status: DRAFT
 approval:
   required: true
