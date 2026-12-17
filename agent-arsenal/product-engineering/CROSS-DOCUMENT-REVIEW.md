@@ -44,7 +44,7 @@ Resolved v1 decisions:
 
 - C6-Os structural validator and Build Entry regression tests passed in GitHub Actions run 50007184043 on commit `ca3dc7c574fd81ae639524ecfb55fa3a5e96f702`.
 - Added a strict approval-record JSON Schema and server-side helper. The helper compares the record against a separately supplied verified principal; caller-supplied identity is not trusted.
-- Approval helper regression tests have been authored and added to CI. A successful run for the new tests is not yet observed.
+- Approval helper regression tests passed in GitHub Actions run 50009152781. Source-commit CLI wiring is being verified in the next workflow run.
 - Runtime source inspection confirms the current MissionPlan hash and atomic JSON persistence. It also confirms the current shared-token authentication limitation.
 
 ## 5. Remaining engineering obligations
@@ -60,7 +60,7 @@ Resolved v1 decisions:
 
 SPECIFICATION_SET_STATUS: DRAFT
 STRUCTURAL_VALIDATION: PASS_ON_COMMIT_ca3dc7c574fd81ae639524ecfb55fa3a5e96f702
-APPROVAL_RECORD_CONTRACT: IMPLEMENTED_NOT_VERIFIED
+APPROVAL_RECORD_CONTRACT: IMPLEMENTED_AND_TESTED
 AUTHENTICATED_PRODUCT_OWNER_BINDING: BLOCKED
 IMPLEMENTATION_ADMISSION: BLOCKED_PENDING_AUTHENTICATED_APPROVAL_AND_RUNTIME_ENFORCEMENT
 PRODUCTION_RELEASE: NOT_AUTHORIZED
