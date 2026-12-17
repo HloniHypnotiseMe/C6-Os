@@ -36,10 +36,10 @@ This package defines the governed build gate for new C6 products and material pr
 
 ## Verification state
 
-- Structural validator, approval-record helper and Build Entry tests: PASS in GitHub Actions run [50009152781](https://github.com/HloniHypnotiseMe/C6-Os/actions/runs/50009152781). The separate source-commit CLI wiring is being exercised in the next workflow run.
+- Structural validator, approval-record helper and Build Entry tests: PASS in latest GitHub Actions run [50011270382](https://github.com/HloniHypnotiseMe/C6-Os/actions/runs/50011270382) on commit `51e33ab6e5c65b868887ef79b79543ac98b33fe1`, with the exact GitHub source commit supplied to validation.
 - Approval-record helper and tests: IMPLEMENTED; CI execution on the latest commit is not yet observed.
 - Mission Control runtime identity and admission: IMPLEMENTED ON C6Group.AiOS FEATURE BRANCH; not deployed. C6 Group /api/v1/auth/me is used for active-user introspection; Product Owner is a server-side allowlist of C6 Group ADMIN user IDs.
-- Runtime API, approval ledger, MissionPlan linkage and existing Mission Control UI: implemented and CI-verified on runtime branch commit `8f55891a12a38bd24d05d11ae77140920948fa2e`, run [50011061859](https://github.com/HloniHypnotiseMe/C6Group.AiOS/actions/runs/50011061859) (65 tests plus dashboard JavaScript syntax check).
+- Runtime API, approval ledger, MissionPlan linkage and existing Mission Control UI: implemented and CI-verified on runtime branch commit `306ce5aeee757c08be538aa2d0c08c7873d0aee0`, run [50011193693](https://github.com/HloniHypnotiseMe/C6Group.AiOS/actions/runs/50011193693) (65 tests plus dashboard JavaScript syntax check).
 - Production configuration, C6-Os read-only mount/source pin, real identity API access, persistent volume/backup and deployment: NOT VERIFIED.
 
 ## Ownership
