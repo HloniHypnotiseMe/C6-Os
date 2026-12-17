@@ -1,8 +1,8 @@
 # C6 Product Engineering Governance — Cross-Document Review
 
 - Review ID: C6-PEG-XDOC-001
-- Version: 0.1.1
-- Status: PRODUCT OWNER DIRECTION ACCEPTED — implementation in progress
+- Version: 0.1.2
+- Status: DESIGN ALIGNMENT PASS — implementation in progress
 - Reviewed package: specification version 0.1.0
 
 ## 1. Review scope
@@ -21,21 +21,17 @@ Reviewed PRD, TRD, App Flow, UI Design Guide, Backend Schema and Implementation 
 | Mission authorization | PASS | Project specification approval and MissionPlan approval are separate sequential gates. |
 | Evidence and QA states | PASS | Existing C6 QA and claim-evidence contracts are retained. |
 | Dashboard scope | PASS | Existing Mission Control dashboard is extended; no second dashboard. |
-| Physical persistence | OPEN | Repository-backed specification artifacts are confirmed for v1. Runtime approval/audit persistence still requires deployment-volume and concurrency audit. |
-| UI design tokens | OPEN | Existing dashboard styles and components must be inspected before final UI implementation. |
-| Authentication/approver identity | OPEN | Dashboard token enforcement is optional when the token is unset. Product Owner identity cannot be trusted until this is corrected and tested. |
-| Runtime contract availability | OPEN | C6Group.AiOS currently references C6-Os contracts but no verified loader for this new contract exists yet. |
-| Contract version | RESOLVED | Canonical contract ID is C6-PRODUCT-ENGINEERING/v1; runtime must pin it and fail closed on missing/incompatible versions. |
-| Change-class policy | RESOLVED | Full six-document pack plus RTM is mandatory for new products and material feature, integration, data, security or customer-impacting changes. Low-risk maintenance may use a lightweight task record only when user-visible behaviour, data contracts, security, integrations and scope are unchanged; tests and evidence remain mandatory. |
-| First pilot | RESOLVED | Dogfood this governance capability itself before onboarding another C6 product. |
+| Runtime persistence | PARTIAL | MissionController persists one mission JSON file using atomic replace. Deployment volume, backup, file locking and concurrent request behaviour remain unverified. |
+| UI design tokens | PARTIAL | Existing dashboard uses CSS custom properties and a single HTML UI. Full component/token reuse review remains open. |
+| Authentication/approver identity | BLOCKED | Dashboard auth is optional when `C6_DASHBOARD_TOKEN` is unset; when set it is a shared token. The existing mission approval route has no verified user principal/role binding. |
+| Runtime contract availability | OPEN | C6Group.AiOS must pin and fail closed on the canonical C6-Os contract version. |
+| Contract version | PASS | Canonical contract ID is C6-PRODUCT-ENGINEERING/v1. |
+| Change-class policy | PASS | Full pack for new products/material changes; bounded lightweight path for low-risk maintenance. |
+| First pilot | PASS | Dogfood this governance capability itself before onboarding another C6 product. |
 
-## 3. Correction made during review
+## 3. Product Owner direction
 
-The App Flow now states that any change to a required artifact, RTM, approved scope or target ref changes the specification-set hash, makes prior approval stale and requires revalidation and Product Owner reapproval. Editorial/material classification is for impact reporting and cannot bypass hash integrity.
-
-## 4. Product Owner direction
-
-The Product Owner has instructed the team to proceed with the approved plan and granted standing implementation authority for this workstream. This is an execution instruction, not a substitute for the product approval record that the runtime must authenticate for future projects.
+The Product Owner has granted standing implementation authority for this engineering workstream. This is an execution instruction, not a reusable authenticated approval record for future project specification sets.
 
 Resolved v1 decisions:
 1. Internal C6 projects only.
@@ -44,21 +40,27 @@ Resolved v1 decisions:
 4. Full specification pack for new products and material changes; bounded lightweight path for low-risk maintenance.
 5. Governance capability itself is the first end-to-end dogfood pilot.
 
-Remaining engineering obligations:
-- Verify Product Owner identity using authenticated Mission Control identity.
-- Audit runtime persistence, backup and concurrency before storing approval metadata.
-- Verify the runtime can load and pin the canonical C6-Os contract.
-- Inspect existing dashboard tokens/components before UI changes.
+## 4. Implementation evidence
 
-## 5. Review limitations
+- C6-Os structural validator and Build Entry regression tests passed in GitHub Actions run 50007184043 on commit `ca3dc7c574fd81ae639524ecfb55fa3a5e96f702`.
+- Added a strict approval-record JSON Schema and server-side helper. The helper compares the record against a separately supplied verified principal; caller-supplied identity is not trusted.
+- Approval helper regression tests have been authored and added to CI. A successful run for the new tests is not yet observed.
+- Runtime source inspection confirms the current MissionPlan hash and atomic JSON persistence. It also confirms the current shared-token authentication limitation.
 
-This is a source-based design review plus implementation work in progress. It does not prove production readiness. Validator tests have been authored but must execute in CI before structural validation is marked PASS. Runtime integration, authenticated approval, dashboard UI and deployment remain unverified.
+## 5. Remaining engineering obligations
+
+- Execute approval-record tests and validate the JSON Schema in CI.
+- Establish a verified Mission Control authentication provider and Product Owner role mapping.
+- Audit runtime storage mount, backups and concurrency/locking.
+- Pin and load the canonical C6-Os contract at runtime.
+- Extend MissionPlan with project/specification hash/source commit/requirement IDs.
+- Inspect and reuse existing dashboard tokens/components; no new dashboard.
 
 ## 6. Current decision
 
 SPECIFICATION_SET_STATUS: DRAFT
-STRUCTURAL_VALIDATION: IMPLEMENTED_NOT_EXECUTED
-CROSS_DOCUMENT_REVIEW: DESIGN_ALIGNMENT_PASS_WITH_RUNTIME_OPEN_ITEMS
-PRODUCT_OWNER_DIRECTION: APPROVED_IN_CONVERSATION
-AUTHENTICATED_PRODUCT_OWNER_BINDING: NOT_VERIFIED
-IMPLEMENTATION_ADMISSION: BLOCKED_PENDING_VALIDATION_AND_AUTHENTICATED_APPROVAL
+STRUCTURAL_VALIDATION: PASS_ON_COMMIT_ca3dc7c574fd81ae639524ecfb55fa3a5e96f702
+APPROVAL_RECORD_CONTRACT: IMPLEMENTED_NOT_VERIFIED
+AUTHENTICATED_PRODUCT_OWNER_BINDING: BLOCKED
+IMPLEMENTATION_ADMISSION: BLOCKED_PENDING_AUTHENTICATED_APPROVAL_AND_RUNTIME_ENFORCEMENT
+PRODUCTION_RELEASE: NOT_AUTHORIZED
