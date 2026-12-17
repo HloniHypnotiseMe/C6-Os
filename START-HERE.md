@@ -14,6 +14,25 @@ Every C6-owned or actively maintained product/service repository must have its o
 Standard: [Repository START-HERE Standard](docs/REPOSITORY-START-HERE-STANDARD.md)  
 Template: [Project START-HERE Template](templates/START-HERE.template.md)
 
+## Mandatory six-document AI build specification
+
+Before material implementation in any C6 product/service repository, read its six project-specific build documents:
+
+1. `docs/PRD.md` — product, users, scope, requirements and measurable success.
+2. `docs/TRD.md` — architecture, stack, APIs, security, infrastructure and technical constraints.
+3. `docs/APP-FLOW.md` — routes, screens, journeys, actions and state transitions.
+4. `docs/UI-DESIGN-GUIDE.md` — visual system, components, screen behaviour and accessibility.
+5. `docs/BACKEND-SCHEMA.md` — entities, relationships, authority, permissions and data lifecycle.
+6. `docs/IMPLEMENTATION-PLAN.md` — dependencies, phases, acceptance tests, evidence and release gates.
+
+**Canonical standard:** [AI Build Specification Standard](docs/AI-BUILD-SPECIFICATION-STANDARD.md)  
+**Templates:** [Six-document templates](templates/AI-BUILD/)
+**Estate rollout tracker:** [AI Build Specification Adoption Register](docs/AI-BUILD-ADOPTION-REGISTER.md)
+
+These documents are project-specific and evidence-backed. Do not fill gaps with guesses or copy another product's assumptions. Mark unknowns and decisions required. If an equivalent existing document already serves a role, map it explicitly rather than creating a duplicate. If a layer is not applicable, document why. Keep `START-HERE.md` synchronized with the actual document paths.
+
+The documents separate approved TARGET from actual EXISTS / WORKS / VERIFIED / LIVE state. They do not override project-specific legal, security, privacy, sovereignty, payment, mail, authorization or deployment boundaries. Material implementation must trace to approved requirements and acceptance evidence.
+
 ## 1. Understand the task
 
 Determine:
