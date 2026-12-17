@@ -2,7 +2,7 @@
 
 - Review ID: C6-PEG-XDOC-001
 - Version: 0.1.0
-- Status: INITIAL REVIEW — Product Owner review pending
+- Status: PRODUCT OWNER DIRECTION ACCEPTED — implementation in progress
 - Reviewed package: specification version 0.1.0
 
 ## 1. Review scope
