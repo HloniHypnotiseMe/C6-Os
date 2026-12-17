@@ -43,11 +43,11 @@ Implemented:
 
 Verification:
 - Structural validator and Build Entry tests: PASS, run 50007184043.
-- Approval helper tests: authored and added to CI; latest execution result not yet observed.
+- Approval helper tests: PASS in GitHub Actions run 50009152781, including malformed/forged record, identity, role, stale scope and timestamp negatives.
 
 Remaining:
-- Execute the new approval helper tests in CI.
-- Add explicit JSON Schema validation to CI using a pinned dependency or an existing validator.
+- Exercise the CI command with the exact GitHub source commit supplied to the validator.
+- Add full JSON Schema validation to CI using a pinned dependency or an existing validator.
 - Add further validator cases for deterministic hash stability, project/ref mismatch, unknown design references and missing acceptance criteria.
 
 ## Phase 3 — Mission Control enforcement in C6Group.AiOS (BLOCKED ON AUTHENTICATED IDENTITY)
