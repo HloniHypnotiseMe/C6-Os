@@ -137,6 +137,16 @@ requirements:
     acceptance_criteria: "The PEG-FR-012 outcome is demonstrated by its stated verification method, with a recorded pass/fail result and evidence reference."
     implementation_task: "Implement PEG-FR-012: Material changes create a new specification hash and require re-approval."
     status: DRAFT
+  - id: PEG-FR-013
+    priority: MUST
+    statement: "Bind approval to both the C6-Os specification repository/ref and the companion C6Group.AiOS runtime repository/ref; reject missions targeting any other runtime scope."
+    source: TRD
+    design_refs: [APP_FLOW, UI_DESIGN_GUIDE, BACKEND_SCHEMA]
+    implementation_phase: 3
+    verification: "Cross-repository manifest hash, approval-record and MissionPlan target-mismatch tests"
+    acceptance_criteria: "The approved specification hash and approval record contain both repository/ref pairs, and Mission Control rejects a mission whose implementation target differs from the approved runtime pair."
+    implementation_task: "Implement PEG-FR-013: Bind approval to both specification and runtime repository/ref scopes."
+    status: DRAFT
   - id: PEG-NFR-001
     priority: MUST
     statement: "Reuse existing C6 governance, runtime, dashboard and evidence assets without creating parallel control planes."
