@@ -24,6 +24,15 @@ try {
   assert.equal(result.status, "STRUCTURALLY_VALID", JSON.stringify(result.errors));
   assert.equal(result.requirement_count, 1);
   const firstHash = result.specification_set_hash;
+  const repeated = await validateSpecificationSet({ repo: root, specDir: "specs", projectId: "sample_project", targetRepository: "example/org", targetRef: "main" });
+  assert.equal(repeated.specification_set_hash, firstHash, "identical specification inputs must produce a deterministic hash");
+  const pinned = await validateSpecificationSet({ repo: root, specDir: "specs", projectId: "sample_project", targetRepository: "example/org", targetRef: "main", sourceCommit: "a".repeat(40) });
+  assert.equal(pinned.manifest.source_commit, "a".repeat(40));
+  assert.notEqual(pinned.specification_set_hash, firstHash, "source commit must be included in the specification hash");
+  const wrongProject = await validateSpecificationSet({ repo: root, specDir: "specs", projectId: "different_project" });
+  assert.ok(wrongProject.errors.some((x) => x.code === "PROJECT_ID_MISMATCH"));
+  const wrongRef = await validateSpecificationSet({ repo: root, specDir: "specs", targetRef: "release" });
+  assert.ok(wrongRef.errors.some((x) => x.code === "TARGET_REF_MISMATCH"));
 
   await writeFile(join(specDir, "PRD.md"), doc("PRD") + "\nChanged content.\n");
   result = await validateSpecificationSet({ repo: root, specDir: "specs" });
