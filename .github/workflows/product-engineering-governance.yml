@@ -7,6 +7,7 @@ on:
       - "agent-arsenal/workflows/c6-build-entry.mjs"
       - "agent-arsenal/tests/test-build-entry.mjs"
       - ".github/workflows/product-engineering-governance.yml"
+      - ".github/workflows/product-engineering-governance.yml"
   push:
     branches:
       - main
