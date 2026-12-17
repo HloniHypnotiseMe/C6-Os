@@ -1,0 +1,170 @@
+schema_version: "0.1"
+project:
+  id: c6_product_engineering_governance
+  name: "C6 Product Engineering Governance"
+  repository: "HloniHypnotiseMe/C6-Os"
+  runtime_repository: "HloniHypnotiseMe/C6Group.AiOS"
+  branch: "feature/c6-product-engineering-governance"
+  status: "DRAFT"
+  specification_version: "0.1.0"
+required_artifacts:
+  PRD: "agent-arsenal/product-engineering/PRD.md"
+  TRD: "agent-arsenal/product-engineering/TRD.md"
+  APP_FLOW: "agent-arsenal/product-engineering/APP-FLOW.md"
+  UI_DESIGN_GUIDE: "agent-arsenal/product-engineering/UI-DESIGN-GUIDE.md"
+  BACKEND_SCHEMA: "agent-arsenal/product-engineering/BACKEND-SCHEMA.md"
+  IMPLEMENTATION_PLAN: "agent-arsenal/product-engineering/IMPLEMENTATION-PLAN.md"
+  REQUIREMENTS_TRACEABILITY_MATRIX: "agent-arsenal/product-engineering/REQUIREMENTS-TRACEABILITY-MATRIX.yaml"
+requirements:
+  - id: PEG-FR-001
+    priority: MUST
+    statement: "Create a project/change record with objective, repository, target ref, owner and risk."
+    source: PRD
+    design_refs: [APP_FLOW, BACKEND_SCHEMA]
+    implementation_phase: 2
+    verification: "Project creation validation and API tests"
+    status: DRAFT
+  - id: PEG-FR-002
+    priority: MUST
+    statement: "Require all six specification artifacts before project approval."
+    source: PRD
+    design_refs: [APP_FLOW, BACKEND_SCHEMA]
+    implementation_phase: 2
+    verification: "Negative tests for each missing artifact"
+    status: DRAFT
+  - id: PEG-FR-003
+    priority: MUST
+    statement: "Require an RTM linking requirements to acceptance criteria, design, implementation and verification."
+    source: PRD
+    design_refs: [APP_FLOW, BACKEND_SCHEMA]
+    implementation_phase: 2
+    verification: "RTM schema and reference-integrity tests"
+    status: DRAFT
+  - id: PEG-FR-004
+    priority: MUST
+    statement: "Validate artifact structure, metadata, identifiers and references deterministically."
+    source: PRD
+    design_refs: [TRD, BACKEND_SCHEMA]
+    implementation_phase: 2
+    verification: "Validator unit and malformed-input tests"
+    status: DRAFT
+  - id: PEG-FR-005
+    priority: MUST
+    statement: "Block approval when a critical cross-document conflict remains unresolved."
+    source: PRD
+    design_refs: [APP_FLOW, UI_DESIGN_GUIDE]
+    implementation_phase: 2
+    verification: "Review-state and conflict-blocking tests"
+    status: DRAFT
+  - id: PEG-FR-006
+    priority: MUST
+    statement: "Calculate a deterministic SHA-256 hash for the complete specification set."
+    source: PRD
+    design_refs: [TRD, BACKEND_SCHEMA]
+    implementation_phase: 2
+    verification: "Determinism and content-mutation hash tests"
+    status: DRAFT
+  - id: PEG-FR-007
+    priority: MUST
+    statement: "Bind human Product Owner approval to the exact specification hash and source commit."
+    source: PRD
+    design_refs: [TRD, APP_FLOW, BACKEND_SCHEMA]
+    implementation_phase: 2
+    verification: "Approval identity, hash-match and rejection tests"
+    status: DRAFT
+  - id: PEG-FR-008
+    priority: MUST
+    statement: "Invalidate specification approval when any required artifact, RTM or approved scope changes."
+    source: PRD
+    design_refs: [TRD, APP_FLOW]
+    implementation_phase: 3
+    verification: "Stale-approval negative tests"
+    status: DRAFT
+  - id: PEG-FR-009
+    priority: MUST
+    statement: "Require implementation missions to reference the approved specification hash and approved requirement IDs."
+    source: PRD
+    design_refs: [TRD, BACKEND_SCHEMA]
+    implementation_phase: 3
+    verification: "Mission admission positive and negative tests"
+    status: DRAFT
+  - id: PEG-FR-010
+    priority: MUST
+    statement: "Preserve Mission Control plan-hash approval, STOP_ALL, registered action allowlists and evidence requirements."
+    source: PRD
+    design_refs: [TRD, BACKEND_SCHEMA]
+    implementation_phase: 3
+    verification: "Existing regression suite plus STOP_ALL and evidence tests"
+    status: DRAFT
+  - id: PEG-FR-011
+    priority: MUST
+    statement: "Independent QA records distinct test and verification outcomes with evidence references."
+    source: PRD
+    design_refs: [TRD, APP_FLOW, UI_DESIGN_GUIDE]
+    implementation_phase: 5
+    verification: "QA state and evidence contract tests"
+    status: DRAFT
+  - id: PEG-FR-012
+    priority: MUST
+    statement: "Material changes create a new specification hash and require re-approval."
+    source: PRD
+    design_refs: [TRD, APP_FLOW, BACKEND_SCHEMA]
+    implementation_phase: 3
+    verification: "Change-impact and re-approval tests"
+    status: DRAFT
+  - id: PEG-NFR-001
+    priority: MUST
+    statement: "Reuse existing C6 governance, runtime, dashboard and evidence assets without creating parallel control planes."
+    source: PRD
+    design_refs: [TRD, UI_DESIGN_GUIDE]
+    implementation_phase: 2
+    verification: "Architecture review and repository diff audit"
+    status: DRAFT
+  - id: PEG-NFR-002
+    priority: MUST
+    statement: "No consequential production action is authorized by specification approval alone."
+    source: PRD
+    design_refs: [TRD, APP_FLOW, BACKEND_SCHEMA]
+    implementation_phase: 3
+    verification: "Authorization-boundary negative tests"
+    status: DRAFT
+  - id: PEG-NFR-003
+    priority: MUST
+    statement: "All material state transitions are auditable and evidence-linked."
+    source: PRD
+    design_refs: [TRD, BACKEND_SCHEMA]
+    implementation_phase: 3
+    verification: "Audit event and evidence persistence tests"
+    status: DRAFT
+  - id: PEG-NFR-004
+    priority: MUST
+    statement: "The workflow fails closed when canonical contracts or approval evidence are unavailable."
+    source: PRD
+    design_refs: [TRD, BACKEND_SCHEMA]
+    implementation_phase: 3
+    verification: "Missing contract and unavailable approval negative tests"
+    status: DRAFT
+  - id: PEG-NFR-005
+    priority: SHOULD
+    statement: "The existing dashboard presents gate state, blockers, artifacts, traceability and evidence accessibly."
+    source: PRD
+    design_refs: [APP_FLOW, UI_DESIGN_GUIDE]
+    implementation_phase: 4
+    verification: "Dashboard API and UI state tests"
+    status: DRAFT
+approval:
+  required: true
+  approver_role: "Product Owner"
+  status: "NOT_APPROVED"
+  approved_specification_set_hash: null
+  approved_commit: null
+validation:
+  structural: "NOT_RUN"
+  cross_document_review: "NOT_RUN"
+  traceability_review: "NOT_RUN"
+  last_result: null
+evidence:
+  implementation: []
+  tests: []
+  runtime: []
+  release: []
