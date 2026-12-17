@@ -27,6 +27,7 @@ Before material implementation in any C6 product/service repository, read its si
 
 **Canonical standard:** [AI Build Specification Standard](docs/AI-BUILD-SPECIFICATION-STANDARD.md)  
 **Templates:** [Six-document templates](templates/AI-BUILD/)
+**Estate rollout tracker:** [AI Build Specification Adoption Register](docs/AI-BUILD-ADOPTION-REGISTER.md)
 
 These documents are project-specific and evidence-backed. Do not fill gaps with guesses or copy another product's assumptions. Mark unknowns and decisions required. If an equivalent existing document already serves a role, map it explicitly rather than creating a duplicate. If a layer is not applicable, document why. Keep `START-HERE.md` synchronized with the actual document paths.
 
