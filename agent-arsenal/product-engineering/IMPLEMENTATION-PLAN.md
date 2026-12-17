@@ -56,7 +56,7 @@ Implemented on `feature/c6-product-engineering-governance-runtime`:
 - C6 Group `/api/v1/auth/me` active-user introspection; Product Owner role requires both current database role ADMIN and a server-side user-ID allowlist.
 - Fail-closed dashboard API authentication when `C6_DASHBOARD_TOKEN` is absent.
 - Specification status and approval endpoints; HMAC-signed, append-only approval ledger with locking and atomic persistence.
-- MissionPlan project/specification/source-commit/requirement linkage included in canonical mission hash, while preserving legacy hashes for non-project missions.
+- MissionPlan project/specification/source-commit/requirement linkage and approved runtime implementation repository/ref included in canonical mission hash, while preserving legacy hashes for non-project missions.
 - MissionController revalidates specification approval at submit, MissionPlan approval, execution start, evidence recording and completion.
 - Product Engineering mission creation and separate Product Owner MissionPlan approval routes.
 - Existing Mission Control UI extended with identity verification, exact-hash approval/rejection and requirement-linked mission creation.
@@ -69,6 +69,7 @@ Remaining deployment tasks:
 4. Audit `/data` persistent volume, ownership, backup/restore and concurrent-writer behaviour before enabling approval writes.
 5. Verify real C6 Group active-user introspection and end-to-end positive/negative API/state-machine paths in a non-production environment.
 6. Preserve existing MissionPlan hash approval, STOP_ALL, registered action allowlists and Win Ledger.
+7. Reject a mission whose implementation target differs from the approved runtime repository/ref.
 
 No Product Owner approval route or runtime admission bypass will be implemented until a real authenticated principal is available.
 
