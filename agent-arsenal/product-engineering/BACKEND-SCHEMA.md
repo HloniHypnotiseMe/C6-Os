@@ -15,7 +15,9 @@ This document defines the logical contract, not an instruction to create a new d
 - name: human-readable project name
 - product_id: C6 product identifier
 - repository: owner/name
-- target_ref: branch or commit under specification
+- target_ref: C6-Os specification branch or commit
+- runtime_repository: owner/name of the companion runtime implementation repository
+- runtime_ref: exact runtime implementation branch or commit
 - objective: intended outcome
 - risk_level: low, controlled or high
 - owner_id: accountable Product Owner
@@ -63,6 +65,8 @@ This document defines the logical contract, not an instruction to create a new d
 - rtm_digest
 - target_repository
 - target_ref
+- runtime_repository
+- runtime_ref
 - source_commit
 - specification_set_hash
 - validation_status
@@ -74,6 +78,8 @@ This document defines the logical contract, not an instruction to create a new d
 - specification_set_id
 - specification_set_hash
 - source_commit
+- runtime_repository
+- runtime_ref
 - approver_id
 - decision: APPROVED or REJECTED
 - decision_reason
@@ -86,6 +92,8 @@ This document defines the logical contract, not an instruction to create a new d
 - mission_id
 - mission_plan_hash
 - requirement_ids
+- implementation_target_repository
+- implementation_target_ref
 - created_at
 
 ### EvidenceRecord
@@ -117,7 +125,7 @@ This document defines the logical contract, not an instruction to create a new d
 - Each required artifact ID occurs exactly once per specification-set version.
 - RTM requirement IDs are unique within a project and stable across revisions where meaning is unchanged.
 - Every approved requirement has measurable acceptance criteria and a verification method.
-- Every implementation mission references the current approved specification-set hash.
+- Every implementation mission references the current approved specification-set hash and targets only the approved runtime repository/ref.
 - Every mission task references at least one approved requirement ID.
 - Evidence records reference known requirements and mission IDs.
 - Approval records are append-only; rejection, revocation and supersession do not overwrite history.
