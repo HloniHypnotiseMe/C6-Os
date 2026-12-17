@@ -2,7 +2,7 @@
 
 - Document ID: C6-PEG-PLAN
 - Version: 0.1.1
-- Status: CANONICAL CONTRACT IMPLEMENTATION IN PROGRESS — runtime identity blocker open
+- Status: CROSS-REPOSITORY SPECIFICATION AND RUNTIME GATES IMPLEMENTED ON FEATURE BRANCH; DEPLOYMENT CONFIGURATION BLOCKED
 - Branch: feature/c6-product-engineering-governance
 
 ## Objective
@@ -52,7 +52,7 @@ Remaining:
 
 ## Phase 3 — Mission Control enforcement in C6Group.AiOS (IMPLEMENTED ON FEATURE BRANCH; DEPLOYMENT BLOCKED)
 
-Implemented on `feature/c6-product-engineering-governance-runtime`:
+Implemented on `feature/c6-peg-runtime-rebased`:
 - C6 Group `/api/v1/auth/me` active-user introspection; Product Owner role requires both current database role ADMIN and a server-side user-ID allowlist.
 - Fail-closed dashboard API authentication when `C6_DASHBOARD_TOKEN` is absent.
 - Specification status and approval endpoints; HMAC-signed, append-only approval ledger with locking and atomic persistence.
@@ -71,7 +71,7 @@ Remaining deployment tasks:
 6. Preserve existing MissionPlan hash approval, STOP_ALL, registered action allowlists and Win Ledger.
 7. Reject a mission whose implementation target differs from the approved runtime repository/ref.
 
-No Product Owner approval route or runtime admission bypass will be implemented until a real authenticated principal is available.
+The Product Owner approval route is implemented but remains fail-closed until the real C6 Group identity API, owner allowlist, dashboard token, HMAC key and pinned read-only C6-Os source mount are configured and verified.
 
 ## Phase 4 — Mission Control interface
 
