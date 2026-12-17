@@ -92,7 +92,7 @@ After project admission, Mission Control's existing plan-hash approval still app
 1. Structural: required files, front matter/metadata, required sections, IDs, YAML/JSON validity, link and reference integrity.
 2. Traceability: every approved requirement maps to acceptance criteria, affected flow/UI/data, implementation task and verification.
 3. Consistency review: human/independent agent checks contradictions across six documents and RTM; automated heuristics may assist but cannot self-approve.
-4. Authorization: Product Owner approval bound to the computed specification hash.
+4. Authorization: Product Owner approval bound to the computed specification hash. The approver must hold an authenticated Mission Workspace OIDC session and present a C6 Group bearer token whose introspected account email matches the OIDC session email; the current C6 Group role must be ADMIN and the user ID must be server-allowlisted.
 5. Runtime: Mission Control verifies the approved project manifest and requirement references before mission execution.
 6. QA: existing C6 QA charter and claim-evidence contract govern test outcomes and claims.
 
