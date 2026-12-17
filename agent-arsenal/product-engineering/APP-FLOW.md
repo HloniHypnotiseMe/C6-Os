@@ -9,6 +9,8 @@
 
 Product Owner, Product Analyst, Architect, UX Designer, Data Architect, Engineering Agent, Independent QA, Release Authority.
 
+Before Product Owner approval, the user signs in through Mission Workspace OIDC and presents an active C6 Group bearer token. Mission Control verifies the current ADMIN role and server-side user-ID allowlist, and requires the OIDC session email to match the C6 Group account email.
+
 ## 2. Repository scope
 
 This first dogfood project is cross-repository: C6-Os owns the canonical specification/validator contract, while C6Group.AiOS owns the Mission Control runtime implementation. The specification review and approval screen must display both repository/ref pairs, and the implementation mission must target the approved runtime pair.
