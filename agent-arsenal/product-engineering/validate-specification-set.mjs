@@ -26,6 +26,10 @@ const VALID_PRIORITIES = new Set(["MUST", "SHOULD", "COULD"]);
 
 const sha256 = (value) => createHash("sha256").update(value).digest("hex");
 
+export function hashSpecificationManifest(manifest) {
+  return sha256(JSON.stringify(manifest));
+}
+
 function metadata(text, key) {
   const match = text.match(new RegExp("^\\s*(?:[-*]\\s*)?" + key + ":\\s*(.+?)\\s*$", "mi"));
   return match?.[1]?.replace(/^["']|["']$/g, "").trim() ?? null;
@@ -121,7 +125,7 @@ export async function validateSpecificationSet({
     source_commit: sourceCommit || null,
     artifacts: artifacts.sort((a, b) => a.artifact_id.localeCompare(b.artifact_id)),
   };
-  const specificationSetHash = sha256(JSON.stringify(manifest));
+  const specificationSetHash = hashSpecificationManifest(manifest);
   return {
     status: errors.length ? "BLOCKED" : "STRUCTURALLY_VALID",
     contract: CONTRACT_VERSION,
