@@ -23,10 +23,9 @@ const VALID_STATUSES = new Set(["DRAFT", "PROPOSED", "READY_FOR_REVIEW", "APPROV
 const VALID_PRIORITIES = new Set(["MUST", "SHOULD", "COULD"]);
 
 const sha256 = (value) => createHash("sha256").update(value).digest("hex");
-const canonical = (value) => JSON.stringify(value, Object.keys(value).sort());
 
 function metadata(text, key) {
-  const match = text.match(new RegExp("^\\s*(?:[-*]\\s*)?" + key.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\$&") + ":\\s*(.+?)\\s*$", "mi"));
+  const match = text.match(new RegExp("^\\s*(?:[-*]\\s*)?" + key + ":\\s*(.+?)\\s*$", "mi"));
   return match?.[1]?.replace(/^["']|["']$/g, "").trim() ?? null;
 }
 function headings(text) {
