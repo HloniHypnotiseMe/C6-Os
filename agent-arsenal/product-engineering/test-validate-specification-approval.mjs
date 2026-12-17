@@ -32,4 +32,10 @@ assert.throws(() => createSpecificationApprovalRecord({ expected, decision: "APP
 assert.throws(() => createSpecificationApprovalRecord({ expected, decision: "APPROVE", authenticatedPrincipal: { ...principal, roles: ["ENGINEER"] }, decidedAt }), /Specification approval rejected/);
 const rejected = createSpecificationApprovalRecord({ expected, decision: "REJECT", authenticatedPrincipal: principal, decidedAt });
 assert.equal(validateSpecificationApproval({ record: rejected, expected, authenticatedPrincipal: principal }).implementation_admission, "REJECTED");
+
+assert.ok(validateSpecificationApproval({ record: { ...record, forged_by_client: true }, expected, authenticatedPrincipal: principal }).errors.includes("APPROVAL_RECORD_SHAPE_INVALID"));
+assert.ok(validateSpecificationApproval({ record: { ...record, decided_at: "tomorrow" }, expected, authenticatedPrincipal: principal }).errors.includes("DECISION_TIMESTAMP_REQUIRED"));
+assert.ok(validateSpecificationApproval({ record: { ...record, decided_at: "2099-01-01T00:00:00.000Z" }, expected, authenticatedPrincipal: principal }).errors.includes("DECISION_TIMESTAMP_IN_FUTURE"));
+assert.ok(validateSpecificationApproval({ record, expected, authenticatedPrincipal: { ...principal, authenticated_at: "not-a-date" } }).errors.includes("AUTHENTICATION_TIME_REQUIRED"));
+
 console.log("C6 Product Engineering approval-record tests: PASS");
