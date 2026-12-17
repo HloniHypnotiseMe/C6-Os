@@ -4,6 +4,27 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { validateSpecificationSet, REQUIRED_ARTIFACTS, hashSpecificationManifest } from "./validate-specification-set.mjs";
 
+
+const hashVector = {
+  contract: "C6-PRODUCT-ENGINEERING/v1",
+  project_id: "sample_project",
+  target_repository: "example/org",
+  target_ref: "main",
+  runtime_repository: "example/runtime",
+  runtime_ref: "feature/runtime",
+  source_commit: "a".repeat(40),
+  artifacts: [
+    { artifact_id: "APP_FLOW", path: "agent-arsenal/product-engineering/APP-FLOW.md", content_digest: "1".repeat(64) },
+    { artifact_id: "BACKEND_SCHEMA", path: "agent-arsenal/product-engineering/BACKEND-SCHEMA.md", content_digest: "2".repeat(64) },
+    { artifact_id: "IMPLEMENTATION_PLAN", path: "agent-arsenal/product-engineering/IMPLEMENTATION-PLAN.md", content_digest: "3".repeat(64) },
+    { artifact_id: "PRD", path: "agent-arsenal/product-engineering/PRD.md", content_digest: "4".repeat(64) },
+    { artifact_id: "REQUIREMENTS_TRACEABILITY_MATRIX", path: "agent-arsenal/product-engineering/REQUIREMENTS-TRACEABILITY-MATRIX.yaml", content_digest: "5".repeat(64) },
+    { artifact_id: "TRD", path: "agent-arsenal/product-engineering/TRD.md", content_digest: "6".repeat(64) },
+    { artifact_id: "UI_DESIGN_GUIDE", path: "agent-arsenal/product-engineering/UI-DESIGN-GUIDE.md", content_digest: "7".repeat(64) },
+  ],
+};
+assert.equal(hashSpecificationManifest(hashVector), "6f7b49b248b467ad9d333e772b3eda0fa915e278ef6e8f51177b1af0361216e4", "cross-language manifest hash vector must remain stable");
+
 const root = await mkdtemp(join(tmpdir(), "c6-peg-"));
 const specDir = join(root, "specs");
 await mkdir(specDir);
