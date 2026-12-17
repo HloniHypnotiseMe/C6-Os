@@ -1,8 +1,8 @@
 # C6 Product Engineering Governance — Implementation Plan
 
 - Document ID: C6-PEG-PLAN
-- Version: 0.1.0
-- Status: APPROVED DIRECTION — Phase 2 implementation in progress
+- Version: 0.1.1
+- Status: CANONICAL CONTRACT IMPLEMENTATION IN PROGRESS — runtime identity blocker open
 - Branch: feature/c6-product-engineering-governance
 
 ## Objective
@@ -18,99 +18,63 @@ Extend the existing C6 Build Entry and Mission Control path so a product or mate
 - No production deployment before explicit release approval.
 - Every task carries requirement IDs, tests and evidence references.
 
-## Phase 0 — Reconnaissance (completed from repository source review)
+## Phase 0 — Reconnaissance (completed)
 
-Observed:
-- C6-Os main baseline: b48fbac53eb7ec8a5564a4d388c9a264a532144b.
-- C6Group.AiOS main baseline: 6ea93fa16f3e2dfa694b45812c088430ac337175.
-- C6 Build Entry v1 exists but does not require the six artifacts or RTM.
-- spec_driven_development and project_execution are already registered.
-- C6 QA charter, test matrix and claim-evidence contract exist.
-- Mission Control already has hash-bound MissionPlan approval, STOP_ALL and phase evidence.
-- A separate project specification approval/hash and requirement-linked mission admission are not yet evidenced in the inspected runtime files.
+- C6-Os baseline and existing Build Entry, capability resolver, QA charter and evidence contracts inspected.
+- C6Group.AiOS MissionPlan, MissionController, dashboard server, dashboard UI, Dockerfile and auth tests inspected.
+- MissionPlan canonical hash and atomic JSON-file persistence confirmed from source.
+- Existing dashboard API auth bypasses authentication when `C6_DASHBOARD_TOKEN` is empty; when configured, it is one shared token, not a verified human identity or role.
+- Existing `/api/missions/approve` accepts a mission ID and plan hash; the route does not independently authenticate an approver identity.
+- No verified OIDC/session principal provider was found in the inspected runtime files. This is a hard blocker for Product Owner approval endpoints.
 
-Exit: current-state and gap findings recorded. PASS.
+## Phase 1 — Specification and design (direction accepted; formal runtime approval not yet recorded)
 
-## Phase 1 — Specification and design (direction approved; runtime identity items remain open)
-
-Tasks:
-1. Review and approve PRD, TRD, App Flow, UI Design Guide, Backend Schema and Implementation Plan.
-2. Review RTM requirement IDs, priorities, acceptance criteria and verification methods.
-3. Resolve all open decisions affecting architecture, storage, authorization and user experience.
-4. Perform cross-document consistency audit.
-5. Freeze the approved specification set and calculate its hash.
-
-Exit: Product Owner approves exact specification-set hash. No implementation before this gate.
+The six artifacts and RTM are present. Structural validation has passed on commit `ca3dc7c574fd81ae639524ecfb55fa3a5e96f702` (GitHub Actions run 50007184043). Semantic review and authenticated approval remain separate gates.
 
 ## Phase 2 — Canonical governance contract in C6-Os (IN PROGRESS)
 
+Implemented:
+1. Versioned six-artifact + RTM specification contract.
+2. C6 Build Entry v2 fail-closed structural admission.
+3. Deterministic artifact manifest and SHA-256 specification-set hash.
+4. Strict specification approval JSON Schema.
+5. Approval helper that binds project, repository, target ref, source commit and spec hash to a separately supplied verified principal.
+6. Approval helper regression tests for valid approval, wrong identity, missing authentication, wrong role, stale hash/ref and rejection.
+
+Verification:
+- Structural validator and Build Entry tests: PASS, run 50007184043.
+- Approval helper tests: authored and added to CI; latest execution result not yet observed.
+
+Remaining:
+- Execute the new approval helper tests in CI.
+- Add explicit JSON Schema validation to CI using a pinned dependency or an existing validator.
+- Add further validator cases for deterministic hash stability, project/ref mismatch, unknown design references and missing acceptance criteria.
+
+## Phase 3 — Mission Control enforcement in C6Group.AiOS (BLOCKED ON AUTHENTICATED IDENTITY)
+
 Tasks:
-1. Add a versioned product-engineering specification schema and artifact templates.
-2. Extend the existing C6 Build Entry workflow to require all six artifacts and RTM.
-3. Add deterministic structural and traceability validator.
-4. Add specification-set manifest and SHA-256 calculation.
-5. Add approval record contract and fail-closed validation.
-6. Add tests for missing artifacts, malformed RTM, duplicate/unknown IDs, changed digest, stale approval and valid approval.
-7. Register/reuse capabilities in the existing registry only where a genuine capability gap is proven.
+1. Establish a verified human identity provider and role mapping in Mission Control.
+2. Make sensitive approval routes fail closed; shared dashboard token alone is not a human identity.
+3. Read the canonical C6-Os contract through the existing integration boundary and pin its version.
+4. Extend MissionPlan metadata to carry project ID, approved specification hash, source commit and requirement IDs; include these fields in the canonical mission hash.
+5. Verify a server-created approval record against the authenticated principal and current specification manifest before MissionPlan approval.
+6. Reject stale hash, unknown/unapproved requirement IDs, wrong target ref, missing evidence contract and revoked approvals.
+7. Preserve existing MissionPlan hash approval, STOP_ALL, registered action allowlists and Win Ledger.
+8. Add positive and negative API/state-machine tests.
 
-Exit: C6-Os validator tests pass; build entry returns BLOCKED or READY_FOR_AUTHORIZATION with specification status and hash; it does not execute implementation.
-
-## Phase 3 — Mission Control enforcement in C6Group.AiOS
-
-Tasks:
-1. Read the canonical C6-Os specification contract through the existing integration boundary.
-2. Extend mission metadata to carry project ID, approved specification hash, source commit and requirement IDs.
-3. Enforce project approval before mission approval/execution.
-4. Reject stale hash, unknown/unapproved requirement IDs, missing evidence contract and revoked approvals.
-5. Preserve existing MissionPlan hash approval, STOP_ALL, registered action allowlists and Win Ledger.
-6. Add positive and negative API/state-machine tests.
-
-Exit: unapproved or changed specification cannot enter execution; approved requirement-linked mission can complete only with existing evidence rules.
+No Product Owner approval route or runtime admission bypass will be implemented until a real authenticated principal is available.
 
 ## Phase 4 — Mission Control interface
 
-Tasks:
-1. Audit existing dashboard components, design tokens and authentication.
-2. Add project gate/status view using existing layout and styles.
-3. Add artifact/RTM inspection and validation findings.
-4. Add exact-hash approval/rejection view for authorized human Product Owner.
-5. Add requirement-to-mission-to-evidence traceability view.
-6. Add UI tests for draft, blocked, awaiting approval, approved, stale, QA and release states.
-
-Exit: UI displays authoritative runtime state and cannot bypass backend authorization.
+Reuse the existing dashboard and design tokens only after authentication and runtime contracts are verified. Display artifact completeness, RTM traceability, exact hash, approval state, blockers and evidence. UI state must never be treated as backend authorization.
 
 ## Phase 5 — Independent QA and release readiness
 
-Tasks:
-1. Run repository test suite and CI.
-2. Run structural validator and schema tests.
-3. Run Mission Control positive/negative lifecycle tests.
-4. Test stale approval and STOP_ALL paths.
-5. Test evidence completeness and requirement traceability.
-6. Perform authorized security and integration review.
-7. Capture reproducible evidence and unresolved limitations.
-8. Obtain explicit release decision.
-
-Exit: all critical requirements verified; no unresolved critical defects; deployment/rollback evidence available.
+Run all repository tests and CI; validate the approval schema; exercise positive/negative Mission Control lifecycle, stale approval, STOP_ALL, evidence completeness and requirement traceability; perform authorized security review; capture reproducible evidence; obtain explicit release decision.
 
 ## Phase 6 — Controlled rollout and adoption
 
-Tasks:
-1. Deploy to non-production/staging first if available.
-2. Run one low-risk internal C6 project through the full gated workflow.
-3. Verify logs, approval history and evidence persistence.
-4. Only then make the workflow mandatory for new C6 builds.
-5. Update C6-Os START-HERE and C6Group.AiOS START-HERE with exact invocation and enforcement behaviour.
-6. Register reusable knowledge and record the verified outcome.
-
-Exit: one end-to-end project completes the process in runtime; adoption gate is documented.
-
-## Dependencies
-
-- Phase 1 approval blocks material implementation.
-- Phase 2 contract and validator precede Phase 3 runtime integration.
-- Phase 3 API enforcement precedes Phase 4 UI approval controls.
-- Phase 5 evidence precedes Phase 6 rollout.
+Stage first if available. Dogfood this governance capability through the full gated workflow. Verify approval history, persistence and evidence. Only then make the workflow mandatory for new C6 builds. Production deployment remains a separate release decision.
 
 ## Stop conditions
 
@@ -118,4 +82,4 @@ Stop if canonical ownership is unclear, a second control plane is proposed, exis
 
 ## Definition of done
 
-A new project with missing or unapproved specifications is blocked. A complete and approved specification set produces a deterministic hash. Implementation missions are bound to that hash and approved requirement IDs. Existing Mission Control approval and evidence controls remain intact. Independent tests prove allowed and forbidden paths. A low-risk internal project completes the full lifecycle with reproducible evidence.
+A new project with missing or unapproved specifications is blocked. A complete and approved specification set produces a deterministic hash. Authenticated approval binds that hash to project/repository/ref/source commit. Implementation missions are bound to the same hash and approved requirement IDs. Existing Mission Control approval and evidence controls remain intact. Independent tests prove allowed and forbidden paths. A low-risk internal project completes the full lifecycle with reproducible evidence.
