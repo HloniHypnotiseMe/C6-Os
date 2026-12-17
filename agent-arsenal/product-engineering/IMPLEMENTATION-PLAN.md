@@ -60,7 +60,7 @@ Implemented on `feature/c6-peg-runtime-rebased`:
 - MissionController revalidates specification approval at submit, MissionPlan approval, execution start, evidence recording and completion.
 - Product Engineering mission creation and separate Product Owner MissionPlan approval routes.
 - Existing Mission Control UI extended with identity verification, exact-hash approval/rejection and requirement-linked mission creation.
-- Latest rebased runtime CI run 50012369799 passed 70 tests, including tenant-persistence regressions, plus dashboard JavaScript syntax validation. Runtime branch is based on current main and is 0 commits behind.
+- Latest rebased runtime CI run 50014706945 passed 74 tests, including tenant-persistence regressions, RTM eligibility and dual-repository target-scope checks, plus dashboard JavaScript syntax validation. Runtime branch is based on current main and is 0 commits behind.
 
 Remaining deployment tasks:
 1. Configure the production C6 Group identity API URL and the explicit Product Owner user-ID allowlist.
