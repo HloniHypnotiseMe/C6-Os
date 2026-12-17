@@ -50,17 +50,25 @@ Remaining:
 - Add full JSON Schema validation to CI using a pinned dependency or an existing validator.
 - Add further validator cases for deterministic hash stability, project/ref mismatch, unknown design references and missing acceptance criteria.
 
-## Phase 3 — Mission Control enforcement in C6Group.AiOS (BLOCKED ON AUTHENTICATED IDENTITY)
+## Phase 3 — Mission Control enforcement in C6Group.AiOS (IMPLEMENTED ON FEATURE BRANCH; DEPLOYMENT BLOCKED)
 
-Tasks:
-1. Establish a verified human identity provider and role mapping in Mission Control.
-2. Make sensitive approval routes fail closed; shared dashboard token alone is not a human identity.
-3. Read the canonical C6-Os contract through the existing integration boundary and pin its version.
-4. Extend MissionPlan metadata to carry project ID, approved specification hash, source commit and requirement IDs; include these fields in the canonical mission hash.
-5. Verify a server-created approval record against the authenticated principal and current specification manifest before MissionPlan approval.
-6. Reject stale hash, unknown/unapproved requirement IDs, wrong target ref, missing evidence contract and revoked approvals.
-7. Preserve existing MissionPlan hash approval, STOP_ALL, registered action allowlists and Win Ledger.
-8. Add positive and negative API/state-machine tests.
+Implemented on `feature/c6-product-engineering-governance-runtime`:
+- C6 Group `/api/v1/auth/me` active-user introspection; Product Owner role requires both current database role ADMIN and a server-side user-ID allowlist.
+- Fail-closed dashboard API authentication when `C6_DASHBOARD_TOKEN` is absent.
+- Specification status and approval endpoints; HMAC-signed, append-only approval ledger with locking and atomic persistence.
+- MissionPlan project/specification/source-commit/requirement linkage included in canonical mission hash, while preserving legacy hashes for non-project missions.
+- MissionController revalidates specification approval at submit, MissionPlan approval, execution start, evidence recording and completion.
+- Product Engineering mission creation and separate Product Owner MissionPlan approval routes.
+- Existing Mission Control UI extended with identity verification, exact-hash approval/rejection and requirement-linked mission creation.
+- CI run 50011061859 passed 65 tests and dashboard JavaScript syntax validation.
+
+Remaining deployment tasks:
+1. Configure the production C6 Group identity API URL and the explicit Product Owner user-ID allowlist.
+2. Pin the C6-Os read-only mount to the exact approved source commit and verify the mounted content.
+3. Configure the dashboard service token and independent approval HMAC key in the deployment secret manager.
+4. Audit `/data` persistent volume, ownership, backup/restore and concurrent-writer behaviour before enabling approval writes.
+5. Verify real C6 Group active-user introspection and end-to-end positive/negative API/state-machine paths in a non-production environment.
+6. Preserve existing MissionPlan hash approval, STOP_ALL, registered action allowlists and Win Ledger.
 
 No Product Owner approval route or runtime admission bypass will be implemented until a real authenticated principal is available.
 
