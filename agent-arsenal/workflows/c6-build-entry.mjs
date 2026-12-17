@@ -2,6 +2,7 @@
 import { access, readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { suggestCapabilities, suggestCapabilityById } from "../router/suggest.mjs";
+import { validateSpecificationSet } from "../product-engineering/validate-specification-set.mjs";
 
 const args = process.argv.slice(2);
 const get = (name, fallback = null) => {
@@ -13,6 +14,10 @@ const repo = get("--repo", process.cwd());
 const explicitCapability = get("--capability");
 const risk = get("--risk", "low");
 const permissions = (get("--permissions", "") || "").split(",").map(x => x.trim()).filter(Boolean);
+const specDir = get("--spec-dir", "agent-arsenal/product-engineering");
+const projectId = get("--project-id");
+const targetRef = get("--target-ref");
+const sourceCommit = get("--source-commit", process.env.GITHUB_SHA || null);
 
 if (!task && !explicitCapability) {
   console.error("C6 BUILD ENTRY: --task or --capability is required");
@@ -66,10 +71,10 @@ if (!selection.suggestion) {
 
 const plan = {
   status:"READY_FOR_AUTHORIZATION",
-  contract:"C6-BUILD-ENTRY/v1",
+  contract:"C6-BUILD-ENTRY/v2",
   task:task || null,
   repository:resolve(repo),
-  gate:{start_here:"PASS",prior_build_memory:"PASS",capability_resolution:"PASS",execution:"NOT_EXECUTED"},
+  gate:{start_here:"PASS",prior_build_memory:"PASS",capability_resolution:"PASS",specification:"STRUCTURALLY_VALID",semantic_review:"NOT_PERFORMED",product_owner_approval:"NOT_VERIFIED",execution:"NOT_EXECUTED"},\n  specification:{contract:specification.contract,status:specification.status,specification_set_hash:specification.specification_set_hash,manifest:specification.manifest,requirement_count:specification.requirement_count,errors:specification.errors,semantic_review:specification.semantic_review,product_owner_approval:specification.product_owner_approval,implementation_admission:specification.implementation_admission},
   capability:{
     id:selection.suggestion.capability,
     purpose:selection.suggestion.purpose,
