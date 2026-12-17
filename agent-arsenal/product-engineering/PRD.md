@@ -11,7 +11,11 @@
 
 C6 Product Engineering Governance is a governed workflow for turning a product idea or material product change into an approved, traceable, testable implementation mission. It extends the existing C6 Build Entry workflow and Mission Control. It must not create a second capability registry, mission engine, evidence ledger, or dashboard.
 
-## 2. Problem
+## 2. Cross-repository ownership
+
+For the first dogfood project, C6-Os owns the canonical specification, validator and governance contract. C6Group.AiOS owns the Mission Control runtime implementation. Product Owner approval must bind the exact C6-Os source commit and both repository/ref scopes; implementation missions may target only the approved C6Group.AiOS runtime repository/ref.
+
+## 3. Problem
 
 C6 repositories already contain capability resolution, repository reconnaissance, build-entry checks, mission approval, evidence capture and QA contracts. The current build-entry workflow does not require a complete six-document specification set or a requirements traceability matrix before implementation. Mission Control approval protects an execution plan, but it does not by itself prove that the underlying product specification was complete and approved.
 
