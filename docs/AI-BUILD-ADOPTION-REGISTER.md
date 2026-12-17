@@ -33,7 +33,7 @@ A root START-HERE existing does not mean the six-document set has been adopted. 
 | C6-Creator-Suite | C6 creative AI toolkit | Present on main | PENDING |
 | c6-association-os | Association OS reference architecture | Present on main | EXISTING DOCS TO MAP |
 | glta-os | Sovereign GLTA association instance | Present on main | EXISTING DOCS TO MAP |
-| thuso-access | Bank-neutral beneficiary financial visibility and lost-card assistance | Present on main | EXISTING DOCS TO MAP |
+| thuso-access | Bank-neutral beneficiary financial visibility and lost-card assistance | Present on main | PR OPEN — thuso-access#15 (existing implementation plan retained) |
 | wear-your-art | Independent storefront and printing business | Present on main | PENDING; keep product and backend boundaries distinct |
 | BBLA-Back-end | RemotePay client backend | Present on main | PENDING; product scope remains to verify |
 | Nif | C6/client application repository | Present on main | PENDING; preserve unknown product scope |
