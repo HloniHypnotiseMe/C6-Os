@@ -23,7 +23,7 @@ Reviewed PRD, TRD, App Flow, UI Design Guide, Backend Schema and Implementation 
 | Dashboard scope | PASS | Existing Mission Control dashboard is extended; no second dashboard. |
 | Runtime persistence | PARTIAL | MissionController persists one mission JSON file using atomic replace. Deployment volume, backup, file locking and concurrent request behaviour remain unverified. |
 | UI design tokens | PARTIAL | Existing dashboard uses CSS custom properties and a single HTML UI. Full component/token reuse review remains open. |
-| Authentication/approver identity | BLOCKED | Dashboard auth is optional when `C6_DASHBOARD_TOKEN` is unset; when set it is a shared token. The existing mission approval route has no verified user principal/role binding. |
+| Authentication/approver identity | IMPLEMENTED ON FEATURE BRANCH | C6 Group `/api/v1/auth/me` active-user introspection plus a server-side Product Owner user-ID allowlist. Dashboard APIs fail closed without the service token. Not deployed or configured. |
 | Runtime contract availability | OPEN | C6Group.AiOS must pin and fail closed on the canonical C6-Os contract version. |
 | Contract version | PASS | Canonical contract ID is C6-PRODUCT-ENGINEERING/v1. |
 | Change-class policy | PASS | Full pack for new products/material changes; bounded lightweight path for low-risk maintenance. |
@@ -45,7 +45,7 @@ Resolved v1 decisions:
 - C6-Os structural validator and Build Entry regression tests passed in GitHub Actions run 50007184043 on commit `ca3dc7c574fd81ae639524ecfb55fa3a5e96f702`.
 - Added a strict approval-record JSON Schema and server-side helper. The helper compares the record against a separately supplied verified principal; caller-supplied identity is not trusted.
 - Approval helper regression tests passed in GitHub Actions run 50009152781. Source-commit CLI wiring is being verified in the next workflow run.
-- Runtime source inspection confirms the current MissionPlan hash and atomic JSON persistence. It also confirms the current shared-token authentication limitation.
+- Runtime source inspection confirmed the current MissionPlan hash and atomic JSON persistence. The runtime feature branch now adds verified C6 Group identity, server-side Product Owner allowlisting, a signed approval ledger, specification-bound MissionPlans, controller revalidation and Mission Control UI. CI run 50011061859 passed 65 tests plus dashboard JavaScript syntax validation.
 
 ## 5. Remaining engineering obligations
 
@@ -61,6 +61,6 @@ Resolved v1 decisions:
 SPECIFICATION_SET_STATUS: DRAFT
 STRUCTURAL_VALIDATION: PASS_ON_COMMIT_ca3dc7c574fd81ae639524ecfb55fa3a5e96f702
 APPROVAL_RECORD_CONTRACT: IMPLEMENTED_AND_TESTED
-AUTHENTICATED_PRODUCT_OWNER_BINDING: BLOCKED
-IMPLEMENTATION_ADMISSION: BLOCKED_PENDING_AUTHENTICATED_APPROVAL_AND_RUNTIME_ENFORCEMENT
+AUTHENTICATED_PRODUCT_OWNER_BINDING: IMPLEMENTED_ON_C6GROUP_AIOS_FEATURE_BRANCH_NOT_DEPLOYED
+IMPLEMENTATION_ADMISSION: ENFORCED_IN_RUNTIME_FEATURE_BRANCH_NOT_DEPLOYED
 PRODUCTION_RELEASE: NOT_AUTHORIZED
