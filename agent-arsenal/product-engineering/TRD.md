@@ -65,9 +65,9 @@ Each artifact has: artifact_id, title, version, status, project_id, owner, sourc
 - Normalize manifest data using a deterministic canonical serialization.
 - Compute SHA-256 for each artifact's exact committed content.
 - Sort artifact entries by artifact_id.
-- Compute the specification_set_hash from the canonical manifest containing project identity, target repository/ref, artifact IDs, versions and content digests.
-- Approval record binds project_id, specification_set_hash, source commit, approver identity, approval timestamp and decision.
-- Any changed required artifact, RTM, project scope or target ref creates a new hash and requires re-validation/re-approval.
+- Compute the specification_set_hash from the canonical manifest containing project identity, C6-Os specification repository/ref, companion runtime repository/ref, artifact IDs, versions and content digests.
+- Approval record binds project_id, specification_set_hash, source commit, both repository/ref pairs, approver identity, approval timestamp and decision.
+- Any changed required artifact, RTM, project scope, specification target ref or runtime target ref creates a new hash and requires re-validation/re-approval.
 - Never store secrets or sensitive credentials in the manifest or artifacts.
 
 ## 6. Runtime admission contract
@@ -77,6 +77,7 @@ An implementation mission must include:
 - specification_set_hash;
 - approved source commit/ref;
 - one or more requirement_ids;
+- implementation target repository/ref, selected only from the approved runtime repository/ref;
 - implementation objective and end state;
 - definition of done;
 - risk and requested permissions;
@@ -110,7 +111,8 @@ Record validation result, validator version, artifact digests, approval decision
 
 ## 10. Technical acceptance
 
-- Deterministic hash tests produce the same result for the same canonical manifest.
+- Deterministic hash tests produce the same result for the same canonical manifest in C6-Os JavaScript and C6Group.AiOS Python.
+- A MissionPlan targeting a different runtime repository/ref is rejected.
 - Any artifact mutation changes the specification hash.
 - Missing approval, mismatched hash and unknown requirement IDs fail closed.
 - Existing Mission Control lifecycle and STOP_ALL tests continue to pass.
