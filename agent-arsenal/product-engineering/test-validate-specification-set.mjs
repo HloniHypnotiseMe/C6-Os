@@ -30,7 +30,7 @@ const specDir = join(root, "specs");
 await mkdir(specDir);
 const doc = (id) => `# ${id}\n\n- Document ID: C6-PEG-${id}\n- Version: 1.0.0\n\n## Purpose\nGoverned product specification test.\n`;
 const ids = Object.keys(REQUIRED_ARTIFACTS).filter((id) => id !== "REQUIREMENTS_TRACEABILITY_MATRIX");
-const rtm = (rows = null) => `schema_version: "1.0"\nproject:\n  id: sample_project\n  repository: example/org\n  branch: main\nrequirements:\n${(rows || [{
+const rtm = (rows = null, runtimeRef = "feature/runtime") => `schema_version: "1.0"\nproject:\n  id: sample_project\n  repository: example/org\n  branch: main\n  runtime_repository: example/runtime\n  runtime_ref: ${runtimeRef}\nrequirements:\n${(rows || [{
   id: "REQ-001", priority: "MUST", statement: "A test requirement", source: "PRD",
   design_refs: ["TRD"], implementation_phase: 1, verification: "Automated test",
   acceptance_criteria: "The test passes with evidence.", implementation_task: "Implement the test requirement.", status: "DRAFT"
@@ -50,6 +50,10 @@ try {
   const pinned = await validateSpecificationSet({ repo: root, specDir: "specs", projectId: "sample_project", targetRepository: "example/org", targetRef: "main", sourceCommit: "a".repeat(40) });
   assert.equal(pinned.manifest.source_commit, "a".repeat(40));
   assert.notEqual(pinned.specification_set_hash, firstHash, "source commit must be included in the specification hash");
+  await writeFile(join(specDir, REQUIRED_ARTIFACTS.REQUIREMENTS_TRACEABILITY_MATRIX), rtm(null, "feature/other-runtime"));
+  const runtimeChanged = await validateSpecificationSet({ repo: root, specDir: "specs", projectId: "sample_project", targetRepository: "example/org", targetRef: "main" });
+  assert.notEqual(runtimeChanged.specification_set_hash, firstHash, "runtime repository/ref must be included in the specification hash");
+  await writeFile(join(specDir, REQUIRED_ARTIFACTS.REQUIREMENTS_TRACEABILITY_MATRIX), rtm());
   const wrongProject = await validateSpecificationSet({ repo: root, specDir: "specs", projectId: "different_project" });
   assert.ok(wrongProject.errors.some((x) => x.code === "PROJECT_ID_MISMATCH"));
   const wrongRef = await validateSpecificationSet({ repo: root, specDir: "specs", targetRef: "release" });
