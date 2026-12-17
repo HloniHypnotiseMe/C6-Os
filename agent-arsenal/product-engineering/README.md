@@ -1,6 +1,6 @@
 # C6 Product Engineering Governance
 
-Status: IMPLEMENTATION IN PROGRESS — Product Owner direction accepted.
+Status: CANONICAL CONTRACT IMPLEMENTATION IN PROGRESS — runtime admission remains blocked.
 
 This package defines the governed build gate for new C6 products and material product changes. It extends the canonical C6 Build Entry workflow and the existing C6Group.AiOS Mission Control runtime.
 
@@ -18,27 +18,28 @@ This package defines the governed build gate for new C6 products and material pr
 
 - Structural validation proves file/metadata/RTM structure only; it does not approve meaning.
 - Cross-document review must resolve critical contradictions.
-- Product Owner approval must be authenticated and bound to the exact specification-set hash and source commit.
+- Product Owner approval must be authenticated and bound to the exact specification-set hash, source commit, project, repository and target ref.
+- Approval identity must come from verified Mission Control authentication context, never from request-body identity or an agent-supplied record.
 - Changing any required artifact, RTM, approved scope or target ref changes the hash and invalidates prior approval.
 - Mission Control's existing MissionPlan hash approval remains a separate, later gate.
 - Specification approval never authorizes production deployment or bypasses STOP_ALL, action allowlists or evidence requirements.
 
-## Implementation delivered so far
+## Implementation delivered
 
 - `validate-specification-set.mjs`: deterministic artifact/RTM structural and traceability validator with SHA-256 manifest.
-- `test-validate-specification-set.mjs`: tests for valid package, content mutation, missing artifact, duplicate requirement ID and malformed YAML.
-- C6 Build Entry v2 integration: missing/invalid specifications return `BLOCKED_SPECIFICATION`; a structurally valid pack returns `AWAITING_SPECIFICATION_APPROVAL`, never execution-ready.
-- Existing Build Entry regression test updated.
-- GitHub Actions workflow added for validator and Build Entry tests.
+- `test-validate-specification-set.mjs`: valid package, content mutation, missing artifact, duplicate requirement ID and malformed YAML tests.
+- `validate-specification-approval.mjs`: server-side helper contract that constructs and validates approval records against a separately supplied verified authentication principal.
+- `specification-approval.schema.json`: strict versioned approval-record schema.
+- `test-validate-specification-approval.mjs`: approval identity, role, authentication, stale hash/ref, reject decision and unauthenticated-principal tests.
+- C6 Build Entry v2 integration: invalid specifications return `BLOCKED_SPECIFICATION`; a structurally valid pack returns `AWAITING_SPECIFICATION_APPROVAL`, never execution-ready.
+- GitHub Actions workflow includes structural, approval-record and Build Entry tests.
 
-## Current verification state
+## Verification state
 
-- Source implementation: committed to feature branch.
-- Tests: authored; execution result not yet observed.
-- Structural validation: not yet marked PASS.
-- Product Owner conversational direction: approved.
-- Authenticated Product Owner identity: not yet verified in Mission Control.
-- Runtime integration, dashboard UI and production rollout: not yet implemented/verified.
+- Structural validator and Build Entry tests: PASS on commit `ca3dc7c574fd81ae639524ecfb55fa3a5e96f702`, GitHub Actions run [50007184043](https://github.com/HloniHypnotiseMe/C6-Os/actions/runs/50007184043).
+- Approval-record helper and tests: IMPLEMENTED; CI execution on the latest commit is not yet observed.
+- Mission Control runtime identity: BLOCKED. Source inspection found optional shared dashboard-token enforcement and no verified human principal/role provider in the inspected approval route.
+- Runtime admission, dashboard UI and production rollout: NOT IMPLEMENTED/NOT VERIFIED.
 
 ## Ownership
 
