@@ -31,10 +31,10 @@ function metadata(text, key) {
   return match?.[1]?.replace(/^["']|["']$/g, "").trim() ?? null;
 }
 function headings(text) {
-  return new Set([...text.matchAll(/^#{1,3}\\s+(.+?)\\s*$/gm)].map((m) => m[1].trim().toLowerCase()));
+  return new Set([...text.matchAll(/^#{1,3}\s+(.+?)\s*$/gm)].map((m) => m[1].trim().toLowerCase()));
 }
 function hasFrontmatterOrMetadata(text) {
-  return /^---\\s*\\n/m.test(text) || /Document ID:/i.test(text);
+  return /^---\s*\n/m.test(text) || /Document ID:/i.test(text);
 }
 
 export async function validateSpecificationSet({
