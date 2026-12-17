@@ -19,15 +19,19 @@ const { stdout } = await exec(process.execPath, [
 ]);
 
 const result = JSON.parse(stdout);
-assert.equal(result.status, "READY_FOR_AUTHORIZATION");
+assert.equal(result.status, "AWAITING_SPECIFICATION_APPROVAL");
 assert.equal(result.gate.start_here, "PASS");
 assert.equal(result.gate.capability_resolution, "PASS");
+assert.equal(result.gate.specification, "STRUCTURALLY_VALID");
+assert.equal(result.gate.product_owner_approval, "NOT_VERIFIED");
+assert.match(result.specification.specification_set_hash, /^[a-f0-9]{64}$/);
 assert.equal(result.gate.execution, "NOT_EXECUTED");
 assert.equal(result.authorization.required, true);
 assert.ok(result.required_sequence.includes("MAP_COMPANY_OPERATING_MODEL"));
 assert.ok(result.required_sequence.includes("BENCHMARK"));
 assert.ok(result.required_sequence.includes("CAPTURE_EVIDENCE"));
 assert.ok(result.forbidden.includes("blind_upstream_copy"));
+assert.equal(result.specification.implementation_admission, "BLOCKED_PENDING_APPROVAL");
 
 const missing = await exec(process.execPath, [
   script,

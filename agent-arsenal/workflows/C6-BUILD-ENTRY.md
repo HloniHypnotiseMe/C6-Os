@@ -1,6 +1,6 @@
 # C6 Build Entry Workflow
 
-Contract: C6-BUILD-ENTRY/v1
+Contract: C6-BUILD-ENTRY/v2
 
 This is the operational entry point for a new C6 build/change. It turns the root START HERE SOP into a machine-checkable, authorization-gated workflow.
 
@@ -22,6 +22,10 @@ Optional controls:
 --repo /path/to/repository
 --risk low|controlled|high
 --permissions filesystem_read,network
+--spec-dir agent-arsenal/product-engineering
+--project-id c6_product_engineering_governance
+--target-ref feature/c6-product-engineering-governance
+--source-commit <commit-sha>
 ~~~
 
 ## What it does
@@ -33,7 +37,7 @@ Optional controls:
 4. Uses the existing C6 capability router.
 5. Records visible repository markers without treating them as runtime proof.
 6. Produces a machine-readable plan.
-7. Stops at READY_FOR_AUTHORIZATION.
+7. Validates the six required artifacts and RTM, calculates a deterministic SHA-256 specification-set hash, and stops at AWAITING_SPECIFICATION_APPROVAL. Missing or invalid artifacts return BLOCKED_SPECIFICATION.
 
 It does not silently execute code, mutate production, grant permissions, or claim verification.
 
@@ -75,4 +79,23 @@ A build entry is complete only when:
 
 CAPABILITY RESOLVED + IMPLEMENTATION COMPLETE + TESTS PASSED + VERIFICATION COMPLETE + EVIDENCE CAPTURED + KNOWLEDGE REGISTERED
 
-The entry workflow itself is complete when it returns READY_FOR_AUTHORIZATION with the required sequence and evidence rules intact.
+The entry workflow returns AWAITING_SPECIFICATION_APPROVAL only after structural validation. This is not semantic approval, Product Owner approval, MissionPlan approval, or permission to execute.
+
+
+## Specification-set gate (v2)
+
+The validator is implemented at `agent-arsenal/product-engineering/validate-specification-set.mjs`.
+
+Required companion tests:
+- `node agent-arsenal/product-engineering/test-validate-specification-set.mjs`
+- `node agent-arsenal/tests/test-build-entry.mjs`
+
+The gate checks artifact presence, non-empty content, document metadata, RTM YAML syntax, unique requirement IDs, valid source/design references, priority/status, implementation phase, acceptance criteria and verification task mapping. It hashes the ordered artifact IDs, paths and exact content digests with project/repository/ref context.
+
+The validator deliberately returns:
+- `STRUCTURALLY_VALID` — structural checks passed only.
+- `semantic_review: NOT_PERFORMED` — a machine parser cannot approve cross-document meaning.
+- `product_owner_approval: NOT_VERIFIED` — approval identity must be verified by the authenticated runtime.
+- `implementation_admission: BLOCKED_PENDING_APPROVAL` — no execution authority is granted.
+
+A valid package therefore returns `AWAITING_SPECIFICATION_APPROVAL`, not an executable mission.
