@@ -8,7 +8,7 @@
 
 ## 1. Design principle
 
-Extend the existing C6 Mission Control dashboard. Do not create a separate dashboard, visual identity, navigation shell or design system. Before changing UI, inspect the current dashboard implementation and its established styles, responsive rules, authentication and component patterns.
+Extend the existing C6 Mission Control dashboard. Do not create a separate dashboard, visual identity, navigation shell or design system. Before changing UI, inspect the current dashboard implementation and its established styles, responsive rules, authentication and component patterns. The Product Engineering Gate must show the authenticated Mission Workspace OIDC email and verified C6 Group email match; approval controls remain disabled until the OIDC session, current ADMIN role and server-side user-ID allowlist checks pass.
 
 ## 2. Cross-repository scope
 
