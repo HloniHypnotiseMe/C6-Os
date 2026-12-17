@@ -1,0 +1,51 @@
+import assert from "node:assert/strict";
+import { mkdtemp, mkdir, writeFile, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { validateSpecificationSet, REQUIRED_ARTIFACTS } from "./validate-specification-set.mjs";
+
+const root = await mkdtemp(join(tmpdir(), "c6-peg-"));
+const specDir = join(root, "specs");
+await mkdir(specDir);
+const doc = (id) => `# ${id}\n\n- Document ID: C6-PEG-${id}\n- Version: 1.0.0\n\n## Purpose\nGoverned product specification test.\n`;
+const ids = Object.keys(REQUIRED_ARTIFACTS).filter((id) => id !== "REQUIREMENTS_TRACEABILITY_MATRIX");
+const rtm = (rows = null) => `schema_version: "1.0"\nproject:\n  id: sample_project\n  repository: example/org\n  branch: main\nrequirements:\n${(rows || [{
+  id: "REQ-001", priority: "MUST", statement: "A test requirement", source: "PRD",
+  design_refs: ["TRD"], implementation_phase: 1, verification: "Automated test",
+  acceptance_criteria: "The test passes with evidence.", implementation_task: "Implement the test requirement.", status: "DRAFT"
+}]).map((x) => `  - id: ${x.id}\n    priority: ${x.priority}\n    statement: "${x.statement}"\n    source: ${x.source}\n    design_refs: [${x.design_refs.join(", ")}]\n    implementation_phase: ${x.implementation_phase}\n    verification: "${x.verification}"\n    acceptance_criteria: "${x.acceptance_criteria}"\n    implementation_task: "${x.implementation_task}"\n    status: ${x.status}\n`).join("")}approval:\n  required: true\n`;
+async function seed() {
+  for (const id of ids) await writeFile(join(specDir, REQUIRED_ARTIFACTS[id]), doc(id));
+  await writeFile(join(specDir, REQUIRED_ARTIFACTS.REQUIREMENTS_TRACEABILITY_MATRIX), rtm());
+}
+try {
+  await seed();
+  let result = await validateSpecificationSet({ repo: root, specDir: "specs", projectId: "sample_project", targetRepository: "example/org", targetRef: "main" });
+  assert.equal(result.status, "STRUCTURALLY_VALID", JSON.stringify(result.errors));
+  assert.equal(result.requirement_count, 1);
+  const firstHash = result.specification_set_hash;
+
+  await writeFile(join(specDir, "PRD.md"), doc("PRD") + "\nChanged content.\n");
+  result = await validateSpecificationSet({ repo: root, specDir: "specs" });
+  assert.notEqual(result.specification_set_hash, firstHash, "content mutation must change specification hash");
+
+  await rm(join(specDir, "TRD.md"));
+  result = await validateSpecificationSet({ repo: root, specDir: "specs" });
+  assert.equal(result.status, "BLOCKED");
+  assert.ok(result.errors.some((x) => x.code === "MISSING_ARTIFACT" && x.artifact_id === "TRD"));
+
+  await writeFile(join(specDir, "TRD.md"), doc("TRD"));
+  await writeFile(join(specDir, REQUIRED_ARTIFACTS.REQUIREMENTS_TRACEABILITY_MATRIX), rtm([
+    { id: "REQ-001", priority: "MUST", statement: "One", source: "PRD", design_refs: ["TRD"], implementation_phase: 1, verification: "Test", acceptance_criteria: "Pass", implementation_task: "Build", status: "DRAFT" },
+    { id: "REQ-001", priority: "MUST", statement: "Duplicate", source: "PRD", design_refs: ["TRD"], implementation_phase: 1, verification: "Test", acceptance_criteria: "Pass", implementation_task: "Build", status: "DRAFT" }
+  ]));
+  result = await validateSpecificationSet({ repo: root, specDir: "specs" });
+  assert.ok(result.errors.some((x) => x.code === "DUPLICATE_REQUIREMENT_ID"));
+
+  await writeFile(join(specDir, REQUIRED_ARTIFACTS.REQUIREMENTS_TRACEABILITY_MATRIX), "project: [invalid");
+  result = await validateSpecificationSet({ repo: root, specDir: "specs" });
+  assert.ok(result.errors.some((x) => x.code === "INVALID_RTM_YAML"));
+  console.log("C6 Product Engineering validator tests: PASS");
+} finally {
+  await rm(root, { recursive: true, force: true });
+}
