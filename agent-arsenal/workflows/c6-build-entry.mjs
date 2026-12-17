@@ -69,23 +69,62 @@ if (!selection.suggestion) {
   process.exit(5);
 }
 
+const specification = await validateSpecificationSet({
+  repo,
+  specDir,
+  projectId,
+  targetRef,
+  sourceCommit
+});
+if (specification.status !== "STRUCTURALLY_VALID") {
+  console.log(JSON.stringify({
+    status: "BLOCKED_SPECIFICATION",
+    contract: "C6-BUILD-ENTRY/v2",
+    task: task || null,
+    repository: resolve(repo),
+    gate: { start_here: "PASS", prior_build_memory: "PASS", capability_resolution: "PASS", specification: "BLOCKED", execution: "NOT_EXECUTED" },
+    specification,
+    next: "Complete the six required documents and RTM, then rerun validation. Semantic review and Product Owner approval remain separate gates."
+  }, null, 2));
+  process.exit(6);
+}
+
 const plan = {
-  status:"READY_FOR_AUTHORIZATION",
-  contract:"C6-BUILD-ENTRY/v2",
-  task:task || null,
-  repository:resolve(repo),
-  gate:{start_here:"PASS",prior_build_memory:"PASS",capability_resolution:"PASS",specification:"STRUCTURALLY_VALID",semantic_review:"NOT_PERFORMED",product_owner_approval:"NOT_VERIFIED",execution:"NOT_EXECUTED"},\n  specification:{contract:specification.contract,status:specification.status,specification_set_hash:specification.specification_set_hash,manifest:specification.manifest,requirement_count:specification.requirement_count,errors:specification.errors,semantic_review:specification.semantic_review,product_owner_approval:specification.product_owner_approval,implementation_admission:specification.implementation_admission},
-  capability:{
-    id:selection.suggestion.capability,
-    purpose:selection.suggestion.purpose,
-    providers:selection.suggestion.providers || [],
-    adapter:selection.suggestion.adapter || null
+  status: "AWAITING_SPECIFICATION_APPROVAL",
+  contract: "C6-BUILD-ENTRY/v2",
+  task: task || null,
+  repository: resolve(repo),
+  gate: {
+    start_here: "PASS",
+    prior_build_memory: "PASS",
+    capability_resolution: "PASS",
+    specification: "STRUCTURALLY_VALID",
+    semantic_review: "NOT_PERFORMED",
+    product_owner_approval: "NOT_VERIFIED",
+    execution: "NOT_EXECUTED"
   },
-  repository_candidates:selection.repository_candidates || [],
-  repository_inspection:{observed_markers:await inspectRepo(repo),note:"Repository markers establish existence only; runtime health and production state require separate verification."},
-  prior_build_memory:{files:knowledgeStatus,required_sequence:"Search prior builds, lessons and decisions before implementation.",duplicate_prevention:"Do not rebuild an existing capability without recording why reuse/adaptation was insufficient."},
-  authorization:{required:true,risk,requested_permissions:permissions},
-  required_sequence:["INSPECT","MAP_COMPANY_OPERATING_MODEL","RESOLVE","BENCHMARK","SELECT_SMALLEST_LAYER","AUTHORIZE","IMPLEMENT","TEST","VERIFY","CAPTURE_EVIDENCE","REGISTER_KNOWLEDGE","RECORD_WIN"],
-  forbidden:["blind_upstream_copy","unapproved_production_mutation","claiming_live_from_repo_existence","claiming_verified_from_build_only","inventing_missing_evidence"]
+  specification: {
+    contract: specification.contract,
+    status: specification.status,
+    specification_set_hash: specification.specification_set_hash,
+    manifest: specification.manifest,
+    requirement_count: specification.requirement_count,
+    errors: specification.errors,
+    semantic_review: specification.semantic_review,
+    product_owner_approval: specification.product_owner_approval,
+    implementation_admission: specification.implementation_admission
+  },
+  capability: {
+    id: selection.suggestion.capability,
+    purpose: selection.suggestion.purpose,
+    providers: selection.suggestion.providers || [],
+    adapter: selection.suggestion.adapter || null
+  },
+  repository_candidates: selection.repository_candidates || [],
+  repository_inspection: { observed_markers: await inspectRepo(repo), note: "Repository markers establish existence only; runtime health and production state require separate verification." },
+  prior_build_memory: { files: knowledgeStatus, required_sequence: "Search prior builds, lessons and decisions before implementation.", duplicate_prevention: "Do not rebuild an existing capability without recording why reuse/adaptation was insufficient." },
+  authorization: { required: true, risk, requested_permissions: permissions },
+  required_sequence: ["INSPECT", "MAP_COMPANY_OPERATING_MODEL", "RESOLVE", "BENCHMARK", "SELECT_SMALLEST_LAYER", "AUTHORIZE", "IMPLEMENT", "TEST", "VERIFY", "CAPTURE_EVIDENCE", "REGISTER_KNOWLEDGE", "RECORD_WIN"],
+  forbidden: ["blind_upstream_copy", "unapproved_production_mutation", "claiming_live_from_repo_existence", "claiming_verified_from_build_only", "inventing_missing_evidence"]
 };
 console.log(JSON.stringify(plan, null, 2));
