@@ -21,7 +21,7 @@ function hasExactKeys(value, keys) {
 
 export function validateSpecificationApproval({ record, expected, authenticatedPrincipal } = {}) {
   const errors = [];
-  if (!hasExactKeys(record, ["schema_version", "approval_id", "contract", "decision", "project_id", "target_repository", "target_ref", "source_commit", "specification_set_hash", "approver", "authentication", "decided_at"])) {
+  if (!hasExactKeys(record, ["schema_version", "approval_id", "contract", "decision", "project_id", "target_repository", "target_ref", "runtime_repository", "runtime_ref", "source_commit", "specification_set_hash", "approver", "authentication", "decided_at"])) {
     return { valid: false, errors: ["APPROVAL_RECORD_SHAPE_INVALID"] };
   }
   if (!expected || typeof expected !== "object") errors.push("EXPECTED_SPECIFICATION_REQUIRED");
@@ -41,7 +41,7 @@ export function validateSpecificationApproval({ record, expected, authenticatedP
   if (!["APPROVE", "REJECT"].includes(record.decision)) errors.push("INVALID_APPROVAL_DECISION");
   if (typeof record.approval_id !== "string" || record.approval_id.length < 8 || record.approval_id.length > 128) errors.push("APPROVAL_ID_REQUIRED");
 
-  for (const field of ["project_id", "target_repository", "target_ref", "source_commit", "specification_set_hash"]) {
+  for (const field of ["project_id", "target_repository", "target_ref", "runtime_repository", "runtime_ref", "source_commit", "specification_set_hash"]) {
     if (!wanted[field] || record[field] !== wanted[field]) errors.push(`SPECIFICATION_${field.toUpperCase()}_MISMATCH`);
   }
   if (!COMMIT_RE.test(record.source_commit || "")) errors.push("INVALID_SOURCE_COMMIT");
@@ -81,6 +81,8 @@ export function createSpecificationApprovalRecord({
     project_id: expected?.project_id,
     target_repository: expected?.target_repository,
     target_ref: expected?.target_ref,
+    runtime_repository: expected?.runtime_repository,
+    runtime_ref: expected?.runtime_ref,
     source_commit: expected?.source_commit,
     specification_set_hash: expected?.specification_set_hash,
     approver: {
