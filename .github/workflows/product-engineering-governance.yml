@@ -33,5 +33,7 @@ jobs:
         run: node agent-arsenal/product-engineering/validate-specification-set.mjs --repo . --spec-dir agent-arsenal/product-engineering
       - name: Run specification validator tests
         run: node agent-arsenal/product-engineering/test-validate-specification-set.mjs
+      - name: Run specification approval-record tests
+        run: node agent-arsenal/product-engineering/test-validate-specification-approval.mjs
       - name: Run existing build-entry regression tests
         run: node agent-arsenal/tests/test-build-entry.mjs
