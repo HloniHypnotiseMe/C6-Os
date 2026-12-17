@@ -60,7 +60,7 @@ Implemented on `feature/c6-product-engineering-governance-runtime`:
 - MissionController revalidates specification approval at submit, MissionPlan approval, execution start, evidence recording and completion.
 - Product Engineering mission creation and separate Product Owner MissionPlan approval routes.
 - Existing Mission Control UI extended with identity verification, exact-hash approval/rejection and requirement-linked mission creation.
-- CI run 50011061859 passed 65 tests and dashboard JavaScript syntax validation.
+- Latest runtime CI run 50011193693 passed 65 tests and dashboard JavaScript syntax validation.
 
 Remaining deployment tasks:
 1. Configure the production C6 Group identity API URL and the explicit Product Owner user-ID allowlist.
