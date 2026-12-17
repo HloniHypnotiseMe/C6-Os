@@ -45,7 +45,7 @@ Resolved v1 decisions:
 - C6-Os structural validator and Build Entry regression tests passed in GitHub Actions run 50007184043 on commit `ca3dc7c574fd81ae639524ecfb55fa3a5e96f702`.
 - Added a strict approval-record JSON Schema and server-side helper. The helper compares the record against a separately supplied verified principal; caller-supplied identity is not trusted.
 - Approval helper regression tests passed in GitHub Actions run 50009152781. Source-commit CLI wiring is being verified in the next workflow run.
-- Runtime source inspection confirmed the current MissionPlan hash and atomic JSON persistence. The runtime feature branch now adds verified C6 Group identity, server-side Product Owner allowlisting, a signed approval ledger, specification-bound MissionPlans, controller revalidation and Mission Control UI. Latest runtime CI run 50011193693 passed 65 tests plus dashboard JavaScript syntax validation.
+- Runtime source inspection confirmed the current MissionPlan hash and atomic JSON persistence. The runtime feature branch now adds verified C6 Group identity, server-side Product Owner allowlisting, a signed approval ledger, specification-bound MissionPlans, controller revalidation and Mission Control UI. Latest rebased runtime CI run 50012369799 passed 70 tests plus dashboard JavaScript syntax validation, including the current-main tenant persistence regression suite. The runtime feature branch is 0 commits behind main.
 
 ## 5. Remaining engineering obligations
 
