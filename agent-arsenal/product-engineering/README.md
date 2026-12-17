@@ -36,7 +36,7 @@ This package defines the governed build gate for new C6 products and material pr
 
 ## Verification state
 
-- Structural validator, approval-record helper and Build Entry tests: PASS in latest GitHub Actions run [50012486177](https://github.com/HloniHypnotiseMe/C6-Os/actions/runs/50012486177) on commit `9a9ffa579730d009ee4795ca97e6e7a5906ada74`, with the exact GitHub source commit supplied to validation.
+- Structural validator, approval-record helper and Build Entry tests: PASS in latest GitHub Actions run [50012669013](https://github.com/HloniHypnotiseMe/C6-Os/actions/runs/50012669013) on commit `a47fb5616ff329d2458f532572baa0e5f0fb73e1`, with the exact GitHub source commit supplied to validation.
 - Approval-record helper and tests: IMPLEMENTED; CI execution on the latest commit is not yet observed.
 - Mission Control runtime identity and admission: IMPLEMENTED ON C6Group.AiOS FEATURE BRANCH; not deployed. C6 Group /api/v1/auth/me is used for active-user introspection; Product Owner is a server-side allowlist of C6 Group ADMIN user IDs.
 - Runtime API, approval ledger, MissionPlan linkage and existing Mission Control UI: implemented and CI-verified on runtime branch `feature/c6-peg-runtime-rebased`, commit `1ce53247447620bd02a627293616012618dd3d61`, run [50012369799](https://github.com/HloniHypnotiseMe/C6Group.AiOS/actions/runs/50012369799) (70 tests including the current-main tenant persistence suite plus dashboard JavaScript syntax check).
