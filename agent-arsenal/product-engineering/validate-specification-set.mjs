@@ -6,7 +6,9 @@
 import { createHash } from "node:crypto";
 import { readFile, access } from "node:fs/promises";
 import { resolve, relative } from "node:path";
-import { parse as parseYAML } from "yaml";
+import { createRequire } from "node:module";
+const require = createRequire(new URL("../mcp-server/package.json", import.meta.url));
+const { parse: parseYAML } = require("yaml");
 
 export const CONTRACT_VERSION = "C6-PRODUCT-ENGINEERING/v1";
 export const REQUIRED_ARTIFACTS = Object.freeze({
