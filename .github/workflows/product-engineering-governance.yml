@@ -1,0 +1,37 @@
+name: C6 Product Engineering Governance
+
+on:
+  pull_request:
+    paths:
+      - "agent-arsenal/product-engineering/**"
+      - "agent-arsenal/workflows/c6-build-entry.mjs"
+      - "agent-arsenal/tests/test-build-entry.mjs"
+      - ".github/workflows/product-engineering-governance.yml"
+  push:
+    branches:
+      - main
+      - feature/c6-product-engineering-governance
+    paths:
+      - "agent-arsenal/product-engineering/**"
+      - "agent-arsenal/workflows/c6-build-entry.mjs"
+      - "agent-arsenal/tests/test-build-entry.mjs"
+
+jobs:
+  specification-governance:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install existing C6 Arsenal dependencies
+        working-directory: agent-arsenal/mcp-server
+        run: npm install --ignore-scripts
+      - name: Validate specification package
+        run: node agent-arsenal/product-engineering/validate-specification-set.mjs --repo . --spec-dir agent-arsenal/product-engineering
+      - name: Run specification validator tests
+        run: node agent-arsenal/product-engineering/test-validate-specification-set.mjs
+      - name: Run existing build-entry regression tests
+        run: node agent-arsenal/tests/test-build-entry.mjs
