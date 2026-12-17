@@ -30,7 +30,7 @@ jobs:
         working-directory: agent-arsenal/mcp-server
         run: npm install --ignore-scripts
       - name: Validate specification package
-        run: node agent-arsenal/product-engineering/validate-specification-set.mjs --repo . --spec-dir agent-arsenal/product-engineering
+        run: node agent-arsenal/product-engineering/validate-specification-set.mjs --repo . --spec-dir agent-arsenal/product-engineering --source-commit "$GITHUB_SHA"
       - name: Run specification validator tests
         run: node agent-arsenal/product-engineering/test-validate-specification-set.mjs
       - name: Run specification approval-record tests
