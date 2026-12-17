@@ -148,7 +148,7 @@ if (import.meta.url === new URL(process.argv[1], "file:").href) {
     projectId: get("--project-id"),
     targetRepository: get("--target-repository"),
     targetRef: get("--target-ref"),
-    sourceCommit: get("--source-commit"),
+    sourceCommit: get("--source-commit", process.env.GITHUB_SHA || null),
   });
   console.log(JSON.stringify(result, null, 2));
   if (result.status !== "STRUCTURALLY_VALID") process.exitCode = 1;
