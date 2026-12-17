@@ -10,7 +10,11 @@
 
 Extend the existing C6 Mission Control dashboard. Do not create a separate dashboard, visual identity, navigation shell or design system. Before changing UI, inspect the current dashboard implementation and its established styles, responsive rules, authentication and component patterns.
 
-## 2. Experience goals
+## 2. Cross-repository scope
+
+Display the C6-Os specification repository/ref and the companion C6Group.AiOS runtime repository/ref as separate scope fields. Both are included in the approval hash; the MissionPlan target must match the approved runtime scope.
+
+## 3. Experience goals
 
 - Make the current project gate unmistakable.
 - Show what is complete, missing, blocked, awaiting approval or verified.
