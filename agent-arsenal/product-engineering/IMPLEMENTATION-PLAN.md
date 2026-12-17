@@ -2,7 +2,7 @@
 
 - Document ID: C6-PEG-PLAN
 - Version: 0.1.0
-- Status: DRAFT — awaiting Product Owner approval
+- Status: APPROVED DIRECTION — Phase 2 implementation in progress
 - Branch: feature/c6-product-engineering-governance
 
 ## Objective
@@ -31,7 +31,7 @@ Observed:
 
 Exit: current-state and gap findings recorded. PASS.
 
-## Phase 1 — Specification and design (current phase)
+## Phase 1 — Specification and design (direction approved; runtime identity items remain open)
 
 Tasks:
 1. Review and approve PRD, TRD, App Flow, UI Design Guide, Backend Schema and Implementation Plan.
@@ -42,7 +42,7 @@ Tasks:
 
 Exit: Product Owner approves exact specification-set hash. No implementation before this gate.
 
-## Phase 2 — Canonical governance contract in C6-Os
+## Phase 2 — Canonical governance contract in C6-Os (IN PROGRESS)
 
 Tasks:
 1. Add a versioned product-engineering specification schema and artifact templates.
