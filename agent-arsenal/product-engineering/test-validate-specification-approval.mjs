@@ -8,6 +8,8 @@ const expected = {
   project_id: "sample_project",
   target_repository: "example/org",
   target_ref: "main",
+  runtime_repository: "example/runtime",
+  runtime_ref: "feature/runtime",
   source_commit: "a".repeat(40),
   specification_set_hash: "b".repeat(64)
 };
