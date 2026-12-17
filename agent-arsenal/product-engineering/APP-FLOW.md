@@ -33,9 +33,9 @@ Product Owner, Product Analyst, Architect, UX Designer, Data Architect, Engineer
 1. Submit change request with reason and affected capability.
 2. Resolve impacted requirement IDs and affected artifacts.
 3. Classify change as non-material editorial, material specification change, or implementation-only correction within approved scope.
-4. Editorial changes still update artifact digest and require re-validation; whether they require full Product Owner re-approval is determined by the approved change policy.
-5. Material changes always produce a new specification-set hash and require Product Owner re-approval.
-6. Implementation-only corrections may proceed only when they remain within approved requirements and mission scope.
+4. Any change to a required artifact, RTM, approved scope or target ref changes the specification-set hash and makes the prior approval stale.
+5. Revalidate and obtain Product Owner approval for the new hash before admitting new implementation missions. A change may be classified as editorial or material for impact reporting, but neither classification bypasses hash integrity.
+6. Implementation-only corrections may proceed only when they remain within approved requirements and mission scope; they must not silently alter the approved specification artifacts.
 7. Link all new missions, tests and evidence to the current approved specification version.
 
 ## 4. Required screens/states in the existing dashboard
