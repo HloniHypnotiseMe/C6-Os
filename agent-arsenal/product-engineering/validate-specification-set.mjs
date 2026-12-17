@@ -117,11 +117,22 @@ export async function validateSpecificationSet({
     if (!rtm.approval || rtm.approval.required !== true) errors.push({ code: "APPROVAL_CONTRACT_REQUIRED" });
   }
 
+  const runtimeRepository = rtm?.project?.runtime_repository || rtm?.project?.repository || null;
+  const runtimeRef = rtm?.project?.runtime_ref || rtm?.project?.branch || null;
+  if (!runtimeRepository || !/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(runtimeRepository)) {
+    errors.push({ code: "INVALID_RUNTIME_REPOSITORY" });
+  }
+  if (!runtimeRef || typeof runtimeRef !== "string" || runtimeRef.length > 255) {
+    errors.push({ code: "INVALID_RUNTIME_REF" });
+  }
+
   const manifest = {
     contract: CONTRACT_VERSION,
     project_id: projectId || rtm?.project?.id || null,
     target_repository: targetRepository || rtm?.project?.repository || null,
     target_ref: targetRef || rtm?.project?.branch || null,
+    runtime_repository: runtimeRepository,
+    runtime_ref: runtimeRef,
     source_commit: sourceCommit || null,
     artifacts: artifacts.sort((a, b) => a.artifact_id.localeCompare(b.artifact_id)),
   };
