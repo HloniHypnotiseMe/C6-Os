@@ -4,6 +4,7 @@ project:
   name: "C6 Product Engineering Governance"
   repository: "HloniHypnotiseMe/C6-Os"
   runtime_repository: "HloniHypnotiseMe/C6Group.AiOS"
+  runtime_ref: "feature/c6-peg-runtime-rebased"
   branch: "feature/c6-product-engineering-governance"
   status: "DRAFT"
   specification_version: "0.1.0"
