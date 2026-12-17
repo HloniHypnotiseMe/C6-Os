@@ -4,7 +4,7 @@
   "title": "C6 Product Engineering Specification Approval",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "approval_id", "contract", "decision", "project_id", "target_repository", "target_ref", "source_commit", "specification_set_hash", "approver", "authentication", "decided_at"],
+  "required": ["schema_version", "approval_id", "contract", "decision", "project_id", "target_repository", "target_ref", "runtime_repository", "runtime_ref", "source_commit", "specification_set_hash", "approver", "authentication", "decided_at"],
   "properties": {
     "schema_version": { "const": "1.0" },
     "approval_id": { "type": "string", "minLength": 8, "maxLength": 128 },
@@ -13,6 +13,8 @@
     "project_id": { "type": "string", "minLength": 1, "maxLength": 128 },
     "target_repository": { "type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$" },
     "target_ref": { "type": "string", "minLength": 1, "maxLength": 255 },
+    "runtime_repository": { "type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$" },
+    "runtime_ref": { "type": "string", "minLength": 1, "maxLength": 255 },
     "source_commit": { "type": "string", "pattern": "^[a-f0-9]{40,64}$" },
     "specification_set_hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
     "approver": {
