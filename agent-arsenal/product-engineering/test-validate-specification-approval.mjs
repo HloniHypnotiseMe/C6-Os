@@ -26,6 +26,7 @@ const decidedAt = "2026-12-01T10:01:00.000Z";
 const record = createSpecificationApprovalRecord({ expected, decision: "APPROVE", authenticatedPrincipal: principal, decidedAt });
 assert.equal(validateSpecificationApproval({ record, expected, authenticatedPrincipal: principal }).valid, true);
 assert.equal(validateSpecificationApproval({ record, expected: { ...expected, target_ref: "release" }, authenticatedPrincipal: principal }).valid, false);
+assert.equal(validateSpecificationApproval({ record, expected: { ...expected, runtime_ref: "feature/other" }, authenticatedPrincipal: principal }).valid, false);
 assert.ok(validateSpecificationApproval({ record, expected, authenticatedPrincipal: { ...principal, subject: "attacker" } }).errors.includes("APPROVER_SUBJECT_MISMATCH"));
 assert.ok(validateSpecificationApproval({ record, expected, authenticatedPrincipal: { ...principal, roles: ["ENGINEER"] } }).errors.includes("PRODUCT_OWNER_ROLE_REQUIRED"));
 assert.ok(validateSpecificationApproval({ record, expected, authenticatedPrincipal: { ...principal, verified: false } }).errors.includes("PRINCIPAL_NOT_AUTHENTICATED"));
