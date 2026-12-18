@@ -543,3 +543,26 @@ Do this in order; do not begin by rewriting every agent:
 7. **Performance loop:** capture task evidence and cost/value, review against fair benchmarks, then improve, restrict, suspend or replace.
 
 **Consolidation definition of done:** one canonical capability catalogue; one authoritative identity/authorization boundary; clearly assigned execution runtimes; no duplicate workforce registries; every sellable AI Staff member has a job contract, permission boundary, reproducible task evidence and measurable performance record.
+
+
+## Payment architecture and repository-wide invariants
+
+C6-Os is the canonical governance and capability-contract source; it is not a payment processor, provider adapter, settlement system or authoritative payment ledger. Each product/service repository must document its own payment responsibility and must not create a competing payment truth.
+
+### Cross-repository payment rules
+
+1. **One payment authority per integration:** where RemotePay is the approved provider boundary, RemotePay's verified ledger is payment truth. Product databases and C6 SaaS Core may keep intents/mirrors/evidence but cannot override provider truth.
+2. **Server-side trust:** no browser, redirect, screenshot, client callback, customer assertion or AI agent may mark an order paid. Provider credentials stay server-side.
+3. **Authoritative pricing:** calculate prices, discounts, fees and currency in the owning product's trusted server-side catalogue. Use positive integer minor units and an explicitly supported ISO currency. Never trust client totals.
+4. **Idempotency:** bind stable request identities to immutable request fingerprints. Exact retries reuse the same key; changed payloads conflict; uncertain outcomes require reconciliation, not a new checkout.
+5. **Fail closed:** do not fulfil, activate entitlements, release capacity or report revenue as paid until authenticated provider evidence is matched to the exact order, amount, currency, merchant and brand.
+6. **Webhook trust:** event IDs provide replay protection, not sender authentication. Verify the provider's documented signature/authentication contract at the actual trust boundary. Do not invent provider headers or signature schemes.
+7. **Monotonic state:** verified PAID cannot regress from stale or out-of-order events. Refunds, reversals, chargebacks and settlement are distinct, evidence-backed transitions.
+8. **Reconciliation:** every uncertain provider outcome must remain visible and recoverable. Record source evidence, operator/action, before/after state and reason for manual repair.
+9. **Atomic activation:** product-specific subscription/entitlement/fulfilment activation must be idempotent, audited and tied to the verified payment identity. Payment truth and fulfilment truth remain separate.
+10. **Manual EFT:** if approved, use a unique reference and authorised verification against actual bank records. A screenshot is not proof; customers cannot self-confirm payment.
+11. **Proof standard:** tests, mocks, payment URLs and redirects prove neither a live provider account nor settlement. A LIVE claim requires controlled external transaction evidence and end-to-end product fulfilment proof.
+12. **Change control:** payment code, migrations, provider credentials, webhooks and production configuration require scoped review, tests, backups/rollback and the repository's release approval boundary.
+
+Every product/service repository that creates, routes, verifies or fulfils payments must add a repository-specific section to its own root `START-HERE.md`: identify what that repository owns, the upstream payment authority, its trust boundary, idempotency/reconciliation contract, activation/fulfilment rule, tests and live verification gate. Do not copy one generic START-HERE across repositories or claim that a shared document substitutes for local instructions.
+
